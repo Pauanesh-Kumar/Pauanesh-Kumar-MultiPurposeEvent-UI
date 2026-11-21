@@ -3,9 +3,9 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { environment } from '../../environments/environment';
-import { PoemData } from '../Models/interfaces/poem.data';
-import { PoemDto } from '../Models/interfaces/poemdto.model';
-import { PoetryService } from './poetry-api.service';
+import { PoemData } from '../Models/interfaces/creativity.data';
+import { PoemDto } from '../Models/interfaces/creativity-dto.model';
+import { PoetryService } from './creativity-api.service';
 
 describe('PoetryService', () => {
   let service: PoetryService;

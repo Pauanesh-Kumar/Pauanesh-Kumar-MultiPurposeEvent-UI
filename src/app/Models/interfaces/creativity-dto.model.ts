@@ -1,4 +1,4 @@
-import { PoemData, PoemStatus } from './poem.data';
+import { PoemData, PoemStatus } from './creativity.data';
 
 export interface PoemDto extends PoemData {
   id: number;

@@ -2,15 +2,15 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { CreativityType, PoemStatus } from '../../../Models/interfaces/poem.data';
-import { PoetryService } from '../../../Services/poetry-api.service';
+import { CreativityType, PoemStatus } from '../../../Models/interfaces/creativity.data';
+import { PoetryService } from '../../../Services/creativity-api.service';
 
 @Component({
-  selector: 'app-new-poetry',
+  selector: 'app-new-creativity',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
-  templateUrl: './new-poetry.component.html',
-  styleUrl: './new-poetry.component.scss'
+  templateUrl: './new-creativity.component.html',
+  styleUrl: './new-creativity.component.scss'
 })
 export class NewPoetryComponent {
   readonly poemForm: FormGroup;

@@ -2,8 +2,8 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { PoemData } from '../Models/interfaces/poem.data';
-import { ApiEnvelope, PoemDto } from '../Models/interfaces/poemdto.model';
+import { PoemData } from '../Models/interfaces/creativity.data';
+import { ApiEnvelope, PoemDto } from '../Models/interfaces/creativity-dto.model';
 
 @Injectable({ providedIn: 'root' })
 export class PoetryService {

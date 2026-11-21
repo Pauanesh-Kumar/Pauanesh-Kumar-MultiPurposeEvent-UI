@@ -1,16 +1,16 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { PoemDto } from '../../../Models/interfaces/poemdto.model';
+import { PoemDto } from '../../../Models/interfaces/creativity-dto.model';
 import { AuthService } from '../../../Services/auth.service';
-import { PoetryService } from '../../../Services/poetry-api.service';
+import { PoetryService } from '../../../Services/creativity-api.service';
 
 @Component({
-  selector: 'app-view-poetry-component',
+  selector: 'app-view-creativity-component',
   standalone: true,
   imports: [CommonModule, RouterLink],
-  templateUrl: './view-poetry.component.content.html',
-  styleUrl: './view-poetry.component.scss'
+  templateUrl: './view-creativity.component.content.html',
+  styleUrl: './view-creativity.component.scss'
 })
 export class ViewPoetryComponent implements OnInit {
   poems: PoemDto[] = [];

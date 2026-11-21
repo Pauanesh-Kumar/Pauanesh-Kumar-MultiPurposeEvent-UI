@@ -2,16 +2,16 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { CreativityType, PoemStatus } from '../../../Models/interfaces/poem.data';
-import { PoemDto } from '../../../Models/interfaces/poemdto.model';
-import { PoetryService } from '../../../Services/poetry-api.service';
+import { CreativityType, PoemStatus } from '../../../Models/interfaces/creativity.data';
+import { PoemDto } from '../../../Models/interfaces/creativity-dto.model';
+import { PoetryService } from '../../../Services/creativity-api.service';
 
 @Component({
-  selector: 'app-edit-poetry',
+  selector: 'app-edit-creativity',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, RouterLink],
-  templateUrl: './edit-poetry.component.html',
-  styleUrl: './new-poetry-component.scss'
+  templateUrl: './edit-creativity.component.html',
+  styleUrl: './new-creativity-component.scss'
 })
 export class NewPoetryComponent implements OnInit {
   readonly poemForm: FormGroup;

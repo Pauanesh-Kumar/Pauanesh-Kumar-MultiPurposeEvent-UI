@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { NewPoetryComponent } from './new-poetry-component';
+import { NewPoetryComponent } from './new-creativity.component';
 
 describe('NewPoetryComponent', () => {
   let component: NewPoetryComponent;

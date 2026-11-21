@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ViewPoetryComponent } from './view-poetry.component';
+import { ViewPoetryComponent } from './view-creativity.component';
 
 describe('ViewPoetryComponent', () => {
   let component: ViewPoetryComponent;
