@@ -1,9 +1,9 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { PoemDto } from '../../../Models/interfaces/creativity-dto.model';
+import { CreativityDto } from '../../../Models/interfaces/creativity-dto.model';
 import { AuthService } from '../../../Services/auth.service';
-import { PoetryService } from '../../../Services/creativity-api.service';
+import { CreativityService } from '../../../Services/creativity-api.service';
 
 @Component({
   selector: 'app-view-creativity-component',
@@ -12,13 +12,13 @@ import { PoetryService } from '../../../Services/creativity-api.service';
   templateUrl: './view-creativity.component.content.html',
   styleUrl: './view-creativity.component.scss'
 })
-export class ViewPoetryComponent implements OnInit {
-  poems: PoemDto[] = [];
+export class ViewCreativityComponent implements OnInit {
+  poems: CreativityDto[] = [];
   filterType = '';
   isLoading = true;
   errorMessage = '';
 
-  get filteredPoems(): PoemDto[] {
+  get filteredCreativities(): CreativityDto[] {
     return this.filterType ? this.poems.filter(poem => poem.type === this.filterType) : this.poems;
   }
 
@@ -27,7 +27,7 @@ export class ViewPoetryComponent implements OnInit {
   }
 
   constructor(
-    private readonly poetryService: PoetryService,
+    private readonly creativityService: CreativityService,
     private readonly authService: AuthService
   ) {}
 
@@ -39,7 +39,7 @@ export class ViewPoetryComponent implements OnInit {
       return;
     }
 
-    this.poetryService.getPoemsByAuthor(authorId).subscribe({
+    this.creativityService.getByAuthor(authorId).subscribe({
       next: poems => {
         this.poems = poems;
         this.isLoading = false;
@@ -51,12 +51,12 @@ export class ViewPoetryComponent implements OnInit {
     });
   }
 
-  deletePoem(poem: PoemDto): void {
+  deleteCreativity(poem: CreativityDto): void {
     if (!window.confirm(`“${poem.title}” को हटाएँ? यह कार्रवाई वापस नहीं की जा सकती।`)) {
       return;
     }
 
-    this.poetryService.deletePoem(poem.id).subscribe({
+    this.creativityService.delete(poem.id).subscribe({
       next: () => this.poems = this.poems.filter(item => item.id !== poem.id),
       error: () => this.errorMessage = 'रचना हटाई नहीं जा सकी। कृपया फिर प्रयास करें।'
     });

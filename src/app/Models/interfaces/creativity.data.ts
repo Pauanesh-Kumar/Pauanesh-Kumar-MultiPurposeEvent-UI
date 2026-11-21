@@ -1,7 +1,7 @@
-export type PoemStatus = 'Public' | 'Private' | 'Draft';
+export type CreativityStatus = 'Public' | 'Private' | 'Draft';
 export type CreativityType = 'Poetry' | 'Story' | 'Song' | 'VisualArt' | 'Photography' | 'Other';
 
-export interface PoemData {
+export interface CreativityData {
   type: CreativityType;
   mediaUrl?: string | null;
   title: string;
@@ -10,5 +10,5 @@ export interface PoemData {
   tags?: string | null;
   dedication?: string | null;
   mood?: string | null;
-  status: PoemStatus;
+  status: CreativityStatus;
 }

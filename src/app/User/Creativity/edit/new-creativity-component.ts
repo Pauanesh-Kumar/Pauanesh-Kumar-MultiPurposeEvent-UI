@@ -2,9 +2,9 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { CreativityType, PoemStatus } from '../../../Models/interfaces/creativity.data';
-import { PoemDto } from '../../../Models/interfaces/creativity-dto.model';
-import { PoetryService } from '../../../Services/creativity-api.service';
+import { CreativityType, CreativityStatus } from '../../../Models/interfaces/creativity.data';
+import { CreativityDto } from '../../../Models/interfaces/creativity-dto.model';
+import { CreativityService } from '../../../Services/creativity-api.service';
 
 @Component({
   selector: 'app-edit-creativity',
@@ -13,7 +13,7 @@ import { PoetryService } from '../../../Services/creativity-api.service';
   templateUrl: './edit-creativity.component.html',
   styleUrl: './new-creativity-component.scss'
 })
-export class NewPoetryComponent implements OnInit {
+export class EditCreativityComponent implements OnInit {
   readonly poemForm: FormGroup;
   poemId = 0;
   isLoading = true;
@@ -24,7 +24,7 @@ export class NewPoetryComponent implements OnInit {
   constructor(
     private readonly formBuilder: FormBuilder,
     private readonly route: ActivatedRoute,
-    private readonly poetryService: PoetryService,
+    private readonly creativityService: CreativityService,
     private readonly router: Router
   ) {
     this.poemForm = this.formBuilder.nonNullable.group({
@@ -36,7 +36,7 @@ export class NewPoetryComponent implements OnInit {
       tags: ['', Validators.maxLength(1000)],
       dedication: ['', Validators.maxLength(500)],
       mood: ['', Validators.maxLength(100)],
-      status: this.formBuilder.nonNullable.control<PoemStatus>('Public')
+      status: this.formBuilder.nonNullable.control<CreativityStatus>('Public')
     });
   }
 
@@ -48,7 +48,7 @@ export class NewPoetryComponent implements OnInit {
       return;
     }
 
-    this.poetryService.getPoem(this.poemId).subscribe({
+    this.creativityService.getById(this.poemId).subscribe({
       next: poem => {
         this.poemForm.patchValue(this.toFormValue(poem));
         this.isLoaded = true;
@@ -69,7 +69,7 @@ export class NewPoetryComponent implements OnInit {
 
     this.isSubmitting = true;
     this.errorMessage = '';
-    this.poetryService.updatePoem(this.poemId, this.poemForm.getRawValue()).subscribe({
+    this.creativityService.update(this.poemId, this.poemForm.getRawValue()).subscribe({
       next: () => this.router.navigate(['/user/creativity/view']),
       error: () => {
         this.errorMessage = 'रचना अपडेट नहीं हो सकी। कृपया फिर प्रयास करें।';
@@ -78,7 +78,7 @@ export class NewPoetryComponent implements OnInit {
     });
   }
 
-  private toFormValue(poem: PoemDto) {
+  private toFormValue(poem: CreativityDto) {
     return {
       type: poem.type,
       title: poem.title,

@@ -1,18 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { NewPoetryComponent } from './new-creativity.component';
+import { NewCreativityComponent } from './new-creativity.component';
+import { appConfig } from '../../../app.config';
 
-describe('NewPoetryComponent', () => {
-  let component: NewPoetryComponent;
-  let fixture: ComponentFixture<NewPoetryComponent>;
+describe('NewCreativityComponent', () => {
+  let component: NewCreativityComponent;
+  let fixture: ComponentFixture<NewCreativityComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [NewPoetryComponent]
+      imports: [NewCreativityComponent],
+      providers: appConfig.providers
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(NewPoetryComponent);
+    fixture = TestBed.createComponent(NewCreativityComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

@@ -3,15 +3,15 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { environment } from '../../environments/environment';
-import { PoemData } from '../Models/interfaces/creativity.data';
-import { PoemDto } from '../Models/interfaces/creativity-dto.model';
-import { PoetryService } from './creativity-api.service';
+import { CreativityData } from '../Models/interfaces/creativity.data';
+import { CreativityDto } from '../Models/interfaces/creativity-dto.model';
+import { CreativityService } from './creativity-api.service';
 
-describe('PoetryService', () => {
-  let service: PoetryService;
+describe('CreativityService', () => {
+  let service: CreativityService;
   let http: HttpTestingController;
   const apiUrl = `${environment.apiAddress}/Creativity`;
-  const poemRequest: PoemData = {
+  const poemRequest: CreativityData = {
     type: 'Poetry',
     title: 'A poem',
     content: 'Some poetry content',
@@ -19,7 +19,7 @@ describe('PoetryService', () => {
     mediaUrl: null,
     status: 'Draft'
   };
-  const poem: PoemDto = {
+  const poem: CreativityDto = {
     ...poemRequest,
     id: 12,
     authorId: 7,
@@ -31,14 +31,14 @@ describe('PoetryService', () => {
     TestBed.configureTestingModule({
       providers: [provideZonelessChangeDetection(), provideHttpClient(), provideHttpClientTesting()]
     });
-    service = TestBed.inject(PoetryService);
+    service = TestBed.inject(CreativityService);
     http = TestBed.inject(HttpTestingController);
   });
 
   afterEach(() => http.verify());
 
   it('creates a poem without accepting client-supplied ownership or timestamps', () => {
-    service.savePoem(poemRequest).subscribe(result => expect(result).toEqual(poem));
+    service.create(poemRequest).subscribe(result => expect(result).toEqual(poem));
 
     const request = http.expectOne(apiUrl);
     expect(request.request.method).toBe('POST');
@@ -49,7 +49,7 @@ describe('PoetryService', () => {
   });
 
   it('loads creative work for the signed-in author', () => {
-    service.getPoemsByAuthor(7).subscribe(result => expect(result).toEqual([poem]));
+    service.getByAuthor(7).subscribe(result => expect(result).toEqual([poem]));
 
     const request = http.expectOne(`${apiUrl}/author/7`);
     expect(request.request.method).toBe('GET');
@@ -57,13 +57,13 @@ describe('PoetryService', () => {
   });
 
   it('updates and deletes using the poem resource route', () => {
-    service.updatePoem(12, poemRequest).subscribe(result => expect(result).toEqual(poem));
+    service.update(12, poemRequest).subscribe(result => expect(result).toEqual(poem));
     const update = http.expectOne(`${apiUrl}/12`);
     expect(update.request.method).toBe('PUT');
     expect(update.request.body).toEqual(poemRequest);
     update.flush({ Success: true, Data: poem, Message: 'Updated' });
 
-    service.deletePoem(12).subscribe();
+    service.delete(12).subscribe();
     const remove = http.expectOne(`${apiUrl}/12`);
     expect(remove.request.method).toBe('DELETE');
     remove.flush(null);

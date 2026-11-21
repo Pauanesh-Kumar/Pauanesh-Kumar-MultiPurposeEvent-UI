@@ -55,7 +55,7 @@ Old `/user/poetries/new`, `/view` and `/edit/:id` URLs redirect to their Creativ
 
 - The API base URL defaults to `http://localhost:5000/api`; set it to the running backend's address. The current build configuration does not automatically replace `environment.ts` with `environment.prod.ts`.
 - The backend wraps JSON in `Success`, `Data`, and `Message`; successful delete returns HTTP 204.
-- The current `serverInterceptor` is not registered by `app.config.ts`. Consequently the current UI does not automatically attach the access token to Creativity requests, and authenticated operations need that integration completed before end-to-end use. Client-side guards are not a security boundary.
+- `app.config.ts` registers `apiAuthInterceptor`. It attaches a signed-in user's token only to the configured API path, excluding login, registration and refresh requests. A 401 on a token-bearing API request logs the user out. Client-side guards are not a security boundary.
 - Some dashboard reports and cover-design content are illustrative. No upload, end-to-end test suite, or production deployment setup is provided.
-- The targeted Creativity service tests pass. Other existing tests need zoneless TestBed configuration and appropriate dependencies. The Angular build currently emits a bundle-size warning.
+- The Angular test suite covers Creativity service and interceptor behavior using mock HTTP; it does not exercise a live backend. The Angular build currently emits a bundle-size warning.
 - Frontend environment values and client-side keys are publicly visible. Never store secrets in browser code.

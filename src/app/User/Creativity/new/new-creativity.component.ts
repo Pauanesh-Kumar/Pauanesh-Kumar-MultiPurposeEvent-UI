@@ -2,8 +2,8 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { CreativityType, PoemStatus } from '../../../Models/interfaces/creativity.data';
-import { PoetryService } from '../../../Services/creativity-api.service';
+import { CreativityType, CreativityStatus } from '../../../Models/interfaces/creativity.data';
+import { CreativityService } from '../../../Services/creativity-api.service';
 
 @Component({
   selector: 'app-new-creativity',
@@ -12,14 +12,14 @@ import { PoetryService } from '../../../Services/creativity-api.service';
   templateUrl: './new-creativity.component.html',
   styleUrl: './new-creativity.component.scss'
 })
-export class NewPoetryComponent {
+export class NewCreativityComponent {
   readonly poemForm: FormGroup;
   isSubmitting = false;
   errorMessage = '';
 
   constructor(
     private readonly formBuilder: FormBuilder,
-    private readonly poetryService: PoetryService,
+    private readonly creativityService: CreativityService,
     private readonly router: Router
   ) {
     this.poemForm = this.formBuilder.nonNullable.group({
@@ -31,7 +31,7 @@ export class NewPoetryComponent {
       tags: ['', Validators.maxLength(1000)],
       dedication: ['', Validators.maxLength(500)],
       mood: ['', Validators.maxLength(100)],
-      status: this.formBuilder.nonNullable.control<PoemStatus>('Public')
+      status: this.formBuilder.nonNullable.control<CreativityStatus>('Public')
     });
   }
 
@@ -43,7 +43,7 @@ export class NewPoetryComponent {
 
     this.isSubmitting = true;
     this.errorMessage = '';
-    this.poetryService.savePoem(this.poemForm.getRawValue()).subscribe({
+    this.creativityService.create(this.poemForm.getRawValue()).subscribe({
       next: () => this.router.navigate(['/user/creativity/view']),
       error: () => {
         this.errorMessage = 'रचना सहेजी नहीं जा सकी। कृपया फिर प्रयास करें।';

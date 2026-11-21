@@ -1,6 +1,6 @@
-import { PoemData, PoemStatus } from './creativity.data';
+import { CreativityData, CreativityStatus } from './creativity.data';
 
-export interface PoemDto extends PoemData {
+export interface CreativityDto extends CreativityData {
   id: number;
   authorId: number;
   createdAt: string;
@@ -13,6 +13,6 @@ export interface ApiEnvelope<T> {
   Message: string;
 }
 
-export type CreatePoemDto = PoemData;
-export type ModifyPoemDto = PoemData;
-export type { PoemStatus };
+export type CreateCreativityDto = CreativityData;
+export type ModifyCreativityDto = CreativityData;
+export type { CreativityStatus };

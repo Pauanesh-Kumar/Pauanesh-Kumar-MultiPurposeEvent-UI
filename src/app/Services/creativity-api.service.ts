@@ -2,37 +2,37 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { PoemData } from '../Models/interfaces/creativity.data';
-import { ApiEnvelope, PoemDto } from '../Models/interfaces/creativity-dto.model';
+import { CreativityData } from '../Models/interfaces/creativity.data';
+import { ApiEnvelope, CreativityDto } from '../Models/interfaces/creativity-dto.model';
 
 @Injectable({ providedIn: 'root' })
-export class PoetryService {
+export class CreativityService {
   private readonly apiUrl = `${environment.apiAddress}/Creativity`;
 
   constructor(private readonly http: HttpClient) {}
 
-  getPoemsByAuthor(authorId: number): Observable<PoemDto[]> {
-    return this.unwrap(this.http.get<ApiEnvelope<PoemDto[]>>(`${this.apiUrl}/author/${authorId}`));
+  getByAuthor(authorId: number): Observable<CreativityDto[]> {
+    return this.unwrap(this.http.get<ApiEnvelope<CreativityDto[]>>(`${this.apiUrl}/author/${authorId}`));
   }
 
-  getPoem(id: number): Observable<PoemDto> {
-    return this.unwrap(this.http.get<ApiEnvelope<PoemDto>>(`${this.apiUrl}/${id}`));
+  getById(id: number): Observable<CreativityDto> {
+    return this.unwrap(this.http.get<ApiEnvelope<CreativityDto>>(`${this.apiUrl}/${id}`));
   }
 
-  savePoem(poem: PoemData): Observable<PoemDto> {
-    return this.unwrap(this.http.post<ApiEnvelope<PoemDto>>(this.apiUrl, this.toPayload(poem)));
+  create(item: CreativityData): Observable<CreativityDto> {
+    return this.unwrap(this.http.post<ApiEnvelope<CreativityDto>>(this.apiUrl, this.toPayload(item)));
   }
 
-  updatePoem(id: number, poem: PoemData): Observable<PoemDto> {
-    return this.unwrap(this.http.put<ApiEnvelope<PoemDto>>(`${this.apiUrl}/${id}`, this.toPayload(poem)));
+  update(id: number, item: CreativityData): Observable<CreativityDto> {
+    return this.unwrap(this.http.put<ApiEnvelope<CreativityDto>>(`${this.apiUrl}/${id}`, this.toPayload(item)));
   }
 
-  deletePoem(id: number): Observable<void> {
+  delete(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 
-  private toPayload(poem: PoemData): PoemData {
-    return { ...poem, mediaUrl: poem.mediaUrl?.trim() || null };
+  private toPayload(item: CreativityData): CreativityData {
+    return { ...item, mediaUrl: item.mediaUrl?.trim() || null };
   }
 
   private unwrap<T>(response: Observable<ApiEnvelope<T>>): Observable<T> {

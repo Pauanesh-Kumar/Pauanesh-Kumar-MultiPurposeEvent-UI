@@ -37,7 +37,7 @@ frames = [
     ], "UI route guards do not replace backend authorization"),
     slide("Honest project status", "Implemented screens with clearly identified next steps", [
         ("IMPLEMENTED", ["Creativity forms and list", "Type-aware API service", "Login and registration UI"]),
-        ("TO COMPLETE", ["Attach auth interceptor", "Full test suite setup", "Production deployment"]),
+        ("TO COMPLETE", ["End-to-end testing", "Production deployment", "Upload integration"]),
         ("MEDIA", ["Optional media URL", "No file uploads yet", "Reports are illustrative"]),
     ], "Repositories and setup instructions are available in the README"),
 ]

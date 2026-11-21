@@ -16,7 +16,7 @@ An Angular 20 frontend for account access and a type-aware creative-work workspa
 - Sends optional metadata and a media URL to the API. A URL is a link, not a file upload.
 - Preserves old `/user/poetries/...` URLs as redirects to `/user/creativity/...`.
 
-**Integration status:** The HTTP interceptor that adds an access token exists but is not registered in the current app configuration. Authenticated Creativity operations therefore require further integration before they work end to end. Backend authorization remains the authoritative boundary. Some dashboard reports and cover-design content are illustrative, not completed features.
+**Integration status:** The registered HTTP interceptor sends the access token only to the configured API, excluding sign-in, registration and refresh requests. Backend authorization remains the authoritative boundary. Full end-to-end operation requires a configured backend and database; some dashboard reports and cover-design content are illustrative, not completed features.
 
 ## Architecture
 
@@ -46,7 +46,7 @@ src/app/
   Services/            Authentication and Creativity API clients
   Models/              Request and response types
   Guards/              Client route checks
-  Interceptors/        HTTP interceptor (not currently registered)
+  Interceptors/        Registered API authentication interceptor
 src/environments/      Browser-side API configuration
 docs/                  Architecture and portfolio visuals
 ```
@@ -69,11 +69,10 @@ Open `http://localhost:4200/`. The build currently does not automatically replac
 
 ```powershell
 npm run build
-npm test -- --watch=false --browsers=ChromeHeadless --include=src/app/Services/creativity-api.service.spec.ts
 npm test -- --watch=false --browsers=ChromeHeadless
 ```
 
-Karma requires Chrome. The targeted Creativity service tests pass; the full suite has older component/service tests requiring zoneless TestBed configuration. The build currently exceeds its 500 kB warning budget. End-to-end tests and production deployment configuration are not yet provided.
+Karma requires Chrome. The suite includes Creativity service and authentication-interceptor tests. The build currently exceeds its 500 kB warning budget. End-to-end tests against a live backend and production deployment configuration are not yet provided.
 
 ## API contract
 
