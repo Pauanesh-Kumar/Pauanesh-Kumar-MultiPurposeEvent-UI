@@ -1,0 +1,193 @@
+<!-- new-poetry.component.html (Fully Corrected & Matching Design) -->
+<div class="create-poem-page">
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-10 col-xl-9">
+
+        <div class="card shadow-lg border-0 rounded-4">
+          <div class="card-header text-white text-center py-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px 16px 0 0;">
+            <h2 class="mb-0 fw-bold">नई रचना</h2>
+            <p class="mb-0 mt-2 opacity-90">अपनी भावनाओं को शब्दों में पिरोएँ</p>
+          </div>
+
+          <div class="card-body p-5">
+            <div *ngIf="errorMessage" class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+            <form [formGroup]="poemForm" (ngSubmit)="onSubmit()" novalidate>
+              <div class="mb-4">
+                <label for="type" class="form-label fw-bold text-primary">रचना का प्रकार</label>
+                <select id="type" class="form-select form-select-lg" formControlName="type">
+                  <option value="Poetry">कविता</option><option value="Story">कहानी</option>
+                  <option value="Song">गीत</option><option value="VisualArt">दृश्य कला</option>
+                  <option value="Photography">फोटोग्राफी</option><option value="Other">अन्य</option>
+                </select>
+              </div>
+              <div class="mb-4">
+                <label for="mediaUrl" class="form-label fw-bold text-primary">मीडिया लिंक (वैकल्पिक)</label>
+                <input type="url" id="mediaUrl" class="form-control" formControlName="mediaUrl" placeholder="https://...">
+              </div>
+              <!-- Title -->
+              <div class="mb-4">
+                <label for="title" class="form-label fw-bold text-primary">रचना का शीर्षक <span class="text-danger">*</span></label>
+                <input type="text" id="title" class="form-control form-control-lg" formControlName="title" placeholder="उदाहरण: मेरी पहली रचना">
+                <div *ngIf="poemForm.get('title')?.invalid && poemForm.get('title')?.touched" class="text-danger mt-1 small">
+                  <span *ngIf="poemForm.get('title')?.errors?.['required']">शीर्षक आवश्यक है</span>
+                  <span *ngIf="poemForm.get('title')?.errors?.['maxlength']">शीर्षक २०० अक्षरों से अधिक नहीं होना चाहिए</span>
+                </div>
+              </div>
+
+              <!-- Creative work -->
+              <div class="mb-4">
+                <label for="content" class="form-label fw-bold text-primary">रचना या विवरण <span class="text-danger">*</span></label>
+                <textarea id="content" rows="12" class="form-control form-control-lg" formControlName="content" 
+                          placeholder="यहाँ अपनी रचना या उसका विवरण लिखें..." style="font-family: 'Noto Serif Devanagari', serif; font-size: 1.1rem; line-height: 1.8;"></textarea>
+                <div *ngIf="poemForm.get('content')?.invalid && poemForm.get('content')?.touched" class="text-danger mt-1 small">
+                  <span *ngIf="poemForm.get('content')?.errors?.['required']">रचना का विवरण आवश्यक है</span>
+                  <span *ngIf="poemForm.get('content')?.errors?.['maxlength']">विवरण २०,००० अक्षरों से अधिक नहीं होना चाहिए</span>
+                </div>
+              </div>
+
+              <!-- Category & Tags -->
+              <div class="row mb-4">
+                <div class="col-md-6">
+                  <label for="category" class="form-label fw-bold text-primary">श्रेणी (वैकल्पिक)</label>
+                  <select id="category" class="form-select form-select-lg" formControlName="category">
+                    <option value="" disabled selected>श्रेणी चुनें</option>
+                    <option value="प्रेम">प्रेम</option>
+                    <option value="प्रकृति">प्रकृति</option>
+                    <option value="देशभक्ति">देशभक्ति</option>
+                    <option value="आध्यात्मिक">आध्यात्मिक</option>
+                    <option value="दुःख">दुःख</option>
+                    <option value="प्रेरणादायक">प्रेरणादायक</option>
+                    <option value="हास्य">हास्य</option>
+                    <option value="अन्य">अन्य</option>
+                  </select>
+                  <div *ngIf="poemForm.get('category')?.invalid && poemForm.get('category')?.touched" class="text-danger mt-1 small">
+                    श्रेणी चुनना आवश्यक है
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="tags" class="form-label fw-bold text-primary">टैग्स (अल्पविराम से अलग करें)</label>
+                  <input type="text" id="tags" class="form-control form-control-lg" formControlName="tags" placeholder="उदाहरण: प्रेम, विरह, बारिश">
+                  <small class="text-muted">टैग्स से खोज आसान होती है</small>
+                </div>
+              </div>
+
+              <!-- Cover Image Upload -->
+              <!--<div class="mb-4">
+                <label class="form-label fw-bold text-primary">कवर चित्र (वैकल्पिक)</label>
+                <div class="border border-3 border-dashed rounded-4 p-5 text-center border-dashed"
+                     (click)="fileInput.click()"
+                     (dragover)="onDragOver($event)"
+                     (drop)="onDrop($event)">
+                  <i class="fas fa-cloud-upload-alt fa-3x text-primary mb-3"></i>
+                  <p class="mb-2 fw-medium">क्लिक करें या चित्र यहाँ खींचें</p>
+                  <p class="text-muted small">JPG, PNG (अधिकतम 5MB)</p>
+                  <input #fileInput type="file" accept="image/*" (change)="onFileSelected($event)" style="display: none;">
+
+                  <div *ngIf="coverPreview" class="mt-4">
+                    <img [src]="coverPreview" alt="Cover Preview" class="rounded-3 shadow" style="max-width: 300px; max-height: 400px;">
+                    <button type="button" class="btn btn-sm btn-danger ms-3" (click)="removeCover()">हटाएँ</button>
+                  </div>
+                </div>
+                <div *ngIf="coverError" class="text-danger mt-2 small">{{ coverError }}</div>
+              </div>-->
+
+              <!-- Dedication & Mood -->
+              <div class="row mb-4">
+                <div class="col-md-6">
+                  <label for="dedication" class="form-label fw-bold text-primary">समर्पण (वैकल्पिक)</label>
+                  <input type="text" id="dedication" class="form-control form-control-lg" formControlName="dedication" placeholder="उदाहरण: मेरी माँ को समर्पित">
+                </div>
+
+                <div class="col-md-6">
+                  <label for="mood" class="form-label fw-bold text-primary">मनोदशा</label>
+                  <select id="mood" class="form-select form-select-lg" formControlName="mood">
+                    <option value="" disabled selected>चुनें</option>
+                    <option value="खुशी">खुशी</option>
+                    <option value="उदासी">उदासी</option>
+                    <option value="प्रेरणा">प्रेरणा</option>
+                    <option value="शांति">शांति</option>
+                    <option value="क्रोध">क्रोध</option>
+                    <option value="नॉस्टैल्जिया">नॉस्टैल्जिया</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Publish Status -->
+              <div class="mb-5">
+                <label class="form-label fw-bold text-primary">प्रकाशन स्थिति</label>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" id="public" value="Public" formControlName="status">
+                  <label class="form-check-label" for="public">सार्वजनिक (सभी देख सकेंगे)</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" id="private" value="Private" formControlName="status">
+                  <label class="form-check-label" for="private">निजी (केवल आप)</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" id="draft" value="Draft" formControlName="status">
+                  <label class="form-check-label" for="draft">ड्राफ्ट</label>
+                </div>
+              </div>
+
+              <!-- Submit Buttons -->
+              <div class="text-center">
+                <button type="button" class="btn btn-outline-secondary btn-lg px-5 me-3" (click)="onCancel()">
+                  रद्द करें
+                </button>
+                <button type="submit" class="btn btn-primary btn-lg px-5" [disabled]="poemForm.invalid || isSubmitting" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">
+                  <span *ngIf="!isSubmitting">रचना सहेजें</span>
+                  <span *ngIf="isSubmitting"><i class="fas fa-spinner fa-spin me-2"></i>सहेजा जा रहा...</span>
+                </button>
+              </div>
+
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .create-poem-page {
+    background: linear-gradient(to bottom, #f8f9fa 0%, #e9ecef 100%);
+    min-height: calc(100vh - 70px);
+  }
+
+  .card {
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .form-control, .form-select {
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    border: 1px solid #ced4da;
+    transition: all 0.3s ease;
+  }
+
+  .form-control:focus, .form-select:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.25rem rgba(102,126,234,0.25);
+  }
+
+  .btn-primary {
+    border-radius: 50px;
+    padding: 0.75rem 2.5rem;
+    font-weight: 600;
+  }
+
+  .border-dashed:hover {
+    border-color: #667eea !important;
+    background: #f0f4ff !important;
+  }
+
+  @media (max-width: 768px) {
+    .card-body {
+      padding: 2rem !important;
+    }
+  }
+</style>

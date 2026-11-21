@@ -1,0 +1,82 @@
+<div class="col-sm-6">
+  <h2>User Login</h2>
+  <hr />
+  <form #form="ngForm" [formGroup]="userForm" (ngSubmit)="onUserLogin()">
+    <div class="alert alert-danger alert-dismissible fade show" role="alert" *ngIf="failed == true">
+      <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+        <span class="sr-only">Close</span>
+      </button>
+      <strong>Login Failed!</strong> username or password doesn't exist!
+    </div>
+    <div class="form-group">
+      <label class="control-label">Username</label>
+      <input type="text" class="form-control" name="username" formControlName="username" />
+      <div *ngIf="
+          userForm.controls['username'].errors &&
+          (form.submitted || userForm.controls['username'].dirty)
+        " class="text-danger">
+        <span [hidden]="!userForm.controls['username']?.hasError('required')">Please Enter username</span>
+        <span [hidden]="
+            !(
+              !userForm.controls['username']?.hasError('required') &&
+              userForm.controls['username']?.hasError('email')
+            )
+          ">Please Enter Correct Email</span>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="control-label">Password</label>
+      <input type="password" class="form-control" name="password" formControlName="password" />
+      <div *ngIf="
+          userForm.controls['password'].errors &&
+          (form.submitted || userForm.controls['password'].dirty)
+        " class="text-danger">
+        <span [hidden]="!userForm.controls['password']?.hasError('required')">Please Enter Password</span>
+      </div>
+    </div>
+    <br>
+    <div class="form-group">
+      <div class="form-group mt-4 flex flex-col sm:flex-row sm:items-center sm:gap-4">
+      <button type="submit" class="btn-signup" [disabled]="isLoading()">
+      @if (isLoading()) {
+      <!-- Spinner + Text -->
+      <span class="spinner"></span>
+      <span class="button-text">Login…</span>
+      } @else {
+        <span class="button-text">Login</span>
+      }
+    </button>
+
+    <!-- Error message - shown only when error exists -->
+    @if (errorMessage()) {
+    <div class="error-pill">
+      <span class="warning-icon">Warning</span>
+      <span>{{ errorMessage() }}</span>
+    </div>
+  }
+
+  @if (successMessage()) {
+    <div class="success-pill bg-green-600">
+      <span class="success-icon">Check</span>
+      <span>{{ successMessage() }}</span>
+    </div>
+  }
+
+  @if (infoMessage()) {
+    <div class="info-pill bg-blue-600">
+      <span class="info-icon">Info</span>
+      <span>{{ infoMessage() }}</span>
+    </div>
+  }
+  </div>
+    </div>
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <span style="height: 100px;"></span>
+  </form>
+</div>

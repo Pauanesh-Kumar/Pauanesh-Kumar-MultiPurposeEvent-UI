@@ -1,0 +1,118 @@
+<!-- Full-page flex container -->
+<div class="d-flex flex-column min-vh-100">
+
+  <!-- Main Content Area -->
+  <main class="flex-grow-1" style="padding-top: 90px;"> <!-- Extra padding to clear header -->
+    <div class="container-fluid py-4">
+
+      <!-- Attractive Poetry Dashboard Welcome -->
+      <section style="text-align: center; padding: 80px 20px 100px; position: relative; overflow: hidden; background: linear-gradient(135deg, rgba(102,126,234,0.05) 0%, rgba(118,75,162,0.05) 100%); border-radius: 20px; margin: 30px auto; max-width: 95%;">
+        
+        <!-- Soft Gradient Background -->
+        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.1; 
+                    background: linear-gradient(to bottom, rgba(102,126,234,0.12), rgba(118,75,162,0.05));
+                    pointer-events: none; border-bottom: 4px solid rgba(102,126,234,0.15);">
+        </div>
+
+        <div style="position: relative; z-index: 2;">
+          <h1 style="font-size: 4rem; font-weight: bold; color: #667eea; margin-bottom: 30px; text-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+            नमस्ते, कवि हृदय!
+          </h1>
+
+          <p style="font-size: 1.8rem; color: #555; max-width: 900px; margin: 0 auto 60px; line-height: 1.9;">
+            यहाँ आपकी कलम का जादू जीवंत होता है।<br>
+            अपनी कविताएँ, कहानियाँ और रचनाएँ बनाएँ, सजाएँ और दुनिया के साथ साझा करें।
+          </p>
+
+          <!-- Quote -->
+          <div style="background: white; padding: 50px 40px; margin: 60px auto; max-width: 900px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-left: 8px solid #667eea;">
+            <blockquote style="font-size: 1.8rem; color: #667eea; font-style: italic; margin: 0; line-height: 2;">
+              “शब्दों की स्याही से लिखी हर पंक्ति,<br>
+              एक नया सपना जगाती है।<br>
+              यहाँ आपकी रचना अमर हो जाती है,<br>
+              और दिलों में जगह बनाती है।”
+            </blockquote>
+            <footer style="text-align: right; color: #888; font-weight: 600; margin-top: 30px; font-size: 1.2rem;">
+              — साहित्य दर्पण
+            </footer>
+          </div>
+
+          <!-- Buttons -->
+          <div style="margin-top: 70px;">
+            <a href="/user/creativity/new" style="display: inline-block; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 18px 40px; font-size: 1.3rem; font-weight: 600; border-radius: 50px; text-decoration: none; margin: 0 15px; box-shadow: 0 10px 25px rgba(102,126,234,0.3); transition: all 0.3s ease;">
+              ✍️ नई रचना लिखें
+            </a>
+            <a href="/user/creativity/view" style="display: inline-block; background: transparent; color: #667eea; border: 3px solid #667eea; padding: 18px 40px; font-size: 1.3rem; font-weight: 600; border-radius: 50px; text-decoration: none; margin: 0 15px; box-shadow: 0 10px 25px rgba(102,126,234,0.2); transition: all 0.3s ease;">
+              📖 अपनी रचनाएँ देखें
+            </a>
+          </div>
+
+          <div style="margin-top: 80px;">
+            <hr style="width: 200px; margin: 0 auto 30px; border: 2px solid #667eea; opacity: 0.7;">
+            <p style="color: #777; font-size: 1.3rem;">यहाँ हर शब्द को सम्मान मिलता है</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feature Cards -->
+      <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 30px; margin-top: 50px;">
+        <div style="flex: 1; min-width: 280px; background: white; padding: 40px 20px; text-align: center; border-radius: 15px; box-shadow: 0 8px 25px rgba(0,0,0,0.08); transition: transform 0.3s ease;">
+          <div style="font-size: 3rem; color: #667eea; margin-bottom: 20px;">✒️</div>
+          <h4 style="color: #333; margin-bottom: 15px;">आपकी रचनाएँ</h4>
+          <p style="color: #666;">हर प्रकार की रचनाएँ एक जगह सुरक्षित</p>
+        </div>
+        <div style="flex: 1; min-width: 280px; background: white; padding: 40px 20px; text-align: center; border-radius: 15px; box-shadow: 0 8px 25px rgba(0,0,0,0.08); transition: transform 0.3s ease;">
+          <div style="font-size: 3rem; color: #667eea; margin-bottom: 20px;">📊</div>
+          <h4 style="color: #333; margin-bottom: 15px;">प्रगति रिपोर्ट</h4>
+          <p style="color: #666;">पढ़ने वालों की संख्या और प्रतिक्रिया</p>
+        </div>
+        <div style="flex: 1; min-width: 280px; background: white; padding: 40px 20px; text-align: center; border-radius: 15px; box-shadow: 0 8px 25px rgba(0,0,0,0.08); transition: transform 0.3s ease;">
+          <div style="font-size: 3rem; color: #667eea; margin-bottom: 20px;">🖼️</div>
+          <h4 style="color: #333; margin-bottom: 15px;">कवर डिज़ाइन</h4>
+          <p style="color: #666;">अपनी रचना को सुंदर कवर से सजाएँ</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-royal glow-footer">
+    <!-- Your footer code here -->
+  </footer>
+</div>
+
+<style>
+  /* Ensure Header is VISIBLE */
+  .user-dashboard-header {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 1030 !important;
+  }
+
+  .navbar-collapse {
+    display: flex !important;
+  }
+
+  /* Hover Effects */
+  a:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 0 15px 35px rgba(102,126,234,0.4) !important;
+  }
+
+  a[style*="border: 3px solid"]:hover {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    color: white !important;
+  }
+
+  div[style*="transition: transform"]:hover {
+    transform: translateY(-10px) !important;
+  }
+
+  @media (max-width: 768px) {
+    .me-lg-4 { margin-right: 0 !important; margin-bottom: 1rem; }
+    .nav-item { width: 100%; text-align: center; }
+    a[style*="padding: 18px 40px"] { display: block !important; width: 90% !important; margin: 15px auto !important; }
+  }
+</style>

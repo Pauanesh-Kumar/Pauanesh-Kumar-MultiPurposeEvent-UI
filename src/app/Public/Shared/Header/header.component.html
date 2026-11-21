@@ -1,0 +1,54 @@
+<nav class="fixed-top premium-header">
+  <div class="container d-flex align-items-center justify-content-between py-2">
+
+    <!-- LOGO + NAME -->
+    <a class="brand" [routerLink]="['/']">
+      <img src="assets/images/logo.png" alt="Logo" class="logo">
+      <span class="title">साहित्य दर्पण</span>
+    </a>
+
+    <!-- DESKTOP MENU -->
+    <div class="desktop-menu">
+      @if (!user()) {
+        <a class="btn-login" [routerLink]="['/login']">Login</a>
+        <a class="btn-signup" [routerLink]="['/register']">Sign Up</a>
+      } @else {
+        <div class="user-info">
+          <div class="avatar" [style.background]="getAvatarColor()">
+            <span class="initials">{{ userInitials() }}</span>
+          </div>
+          <span class="username">नमस्ते, <b>{{ userName() }}</b></span>
+          @if (isAdmin()) {
+            <span class="badge-admin">Admin</span>
+          }
+          <a class="btn-logout" (click)="logOut()">Logout</a>
+        </div>
+      }
+    </div>
+
+    <!-- MOBILE TOGGLE -->
+    <button class="mobile-toggle" (click)="toggleMenu()" [class.open]="menuOpen">
+      <span></span><span></span><span></span>
+    </button>
+
+  </div>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" [class.show]="menuOpen">
+    @if (!user()) {
+      <a [routerLink]="['/login']" (click)="toggleMenu()">Login</a>
+      <a [routerLink]="['/register']" (click)="toggleMenu()">Sign Up</a>
+    } @else {
+      <div class="mobile-user">
+        <div class="avatar" [style.background]="getAvatarColor()">
+          <span class="initials">{{ userInitials() }}</span>
+        </div>
+        <div>
+          <b>{{ userName() }}</b>
+          @if (isAdmin()) { <small class="text-warning"> (Admin)</small> }
+        </div>
+      </div>
+      <a (click)="logOut(); toggleMenu()">Logout</a>
+    }
+  </div>
+</nav>  

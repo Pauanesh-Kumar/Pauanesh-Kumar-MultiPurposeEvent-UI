@@ -1,0 +1,106 @@
+<div class="col-sm-6">
+  <h2>User SignUp</h2>
+  <hr />
+  <form #form="ngForm" [formGroup]="userForm" (ngSubmit)="RegisterUser()">
+    <div class="form-group">
+      <label class="control-label">Name</label>
+      <input type="text" class="form-control" name="name" formControlName="name" />
+      <div *ngIf="
+          userForm.controls['name'].errors &&
+          (form.submitted || userForm.controls['name'].dirty)" class="text-danger">
+        <span [hidden]="!userForm.controls['name']?.hasError('required')">Please Enter Name</span>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="control-label">Email</label>
+      <input type="text" class="form-control" name="email" formControlName="email" />
+      <div *ngIf="
+          userForm.controls['email'].errors &&
+          (form.submitted || userForm.controls['email'].dirty)
+        " class="text-danger">
+        <span [hidden]="!userForm.controls['email']?.hasError('required')">Please Enter Email</span>
+        <span [hidden]="
+            !(
+              !userForm.controls['email']?.hasError('required') &&
+              userForm.controls['email']?.hasError('email')
+            )">
+          Please Enter Correct Email
+        </span>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="control-label">Password</label>
+      <input type="password" class="form-control" name="password" formControlName="password" />
+      <div *ngIf="
+          userForm.controls['password'].errors &&
+          (form.submitted || userForm.controls['password'].dirty)" class="text-danger">
+        <span [hidden]="!userForm.controls['password']?.hasError('required')">Please Enter Password</span>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="control-label">Confirm Password</label>
+      <input type="password" class="form-control" name="confirmPassword" formControlName="confirmPassword" />
+      <div *ngIf="
+          userForm.controls['confirmPassword'].errors &&
+          (form.submitted || userForm.controls['confirmPassword'].dirty)" class="text-danger">
+        <span [hidden]="!userForm.controls['confirmPassword']?.hasError('required')">Please Confirm Your Password</span>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="control-label">Contact</label>
+      <input type="text" class="form-control" name="phoneNumber" formControlName="phoneNumber" />
+      <div *ngIf="
+          userForm.controls['phoneNumber'].errors &&
+          (form.submitted || userForm.controls['phoneNumber'].dirty)" class="text-danger">
+        <span [hidden]="!userForm.controls['phoneNumber']?.hasError('required')">Please Enter phone Number</span>
+      </div>
+    </div>
+     <div class="form-group">
+      <label class="control-label">Role</label>
+      <select class="form-control" formControlName="role">
+        <option value="User">User</option>
+        <option value="Admin">Admin</option>
+      </select>
+      <!-- Validation Error Message -->
+      @if (userForm.get('role')?.invalid && (userForm.get('role')?.dirty || form.submitted)) {
+      <div class="text-danger mt-1">
+        Please select a role
+      </div>
+      }
+     </div>
+    <!-- Submit Button + Inline Error -->
+  <div class="form-group mt-4 flex flex-col sm:flex-row sm:items-center sm:gap-4">
+      <button type="submit" class="btn-signup" [disabled]="isLoading">
+      @if (isLoading) {
+      <!-- Spinner + Text -->
+      <span class="spinner"></span>
+      <span class="button-text">Signing up…</span>
+      } @else {
+        <span class="button-text">Sign Up</span>
+      }
+    </button>
+
+    <!-- Error message - shown only when error exists -->
+    @if (errorMessage()) {
+    <div class="error-pill">
+      <span class="warning-icon">Warning</span>
+      <span>{{ errorMessage() }}</span>
+    </div>
+  }
+
+  @if (successMessage()) {
+    <div class="success-pill bg-green-600">
+      <span class="success-icon">Check</span>
+      <span>{{ successMessage() }}</span>
+    </div>
+  }
+
+  @if (infoMessage()) {
+    <div class="info-pill bg-blue-600">
+      <span class="info-icon">Info</span>
+      <span>{{ infoMessage() }}</span>
+    </div>
+  }
+  </div>
+  </form>
+</div>

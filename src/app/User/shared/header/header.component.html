@@ -1,0 +1,118 @@
+<nav class="navbar navbar-expand-lg navbar-dark shadow-sm fixed-top" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 70px; z-index: 1030;">
+  <div class="container-fluid">
+    <!-- Logo & Brand -->
+    <a class="navbar-brand d-flex align-items-center" [routerLink]="['/dashboard']" style="color: white; font-weight: bold; font-size: 1.6rem; text-decoration: none;">
+      <img src="assets/images/logo.png" alt="Logo" style="height: 45px; margin-right: 12px;">
+      साहित्य दर्पण डैशबोर्ड
+    </a>
+
+    <!-- Mobile Toggle Button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation" style="border: none;">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menu -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center" style="gap: 1rem;">
+
+        <!-- My Stories Dropdown -->
+       <li class="nav-item dropdown">
+  <a class="nav-link dropdown-toggle text-white" 
+     href="#" 
+     role="button" 
+     id="storiesDropdown" 
+     data-bs-toggle="dropdown" 
+     data-bs-auto-close="true" 
+     aria-expanded="false" 
+     style="font-size: 1.1rem; font-weight: 500;">
+    <i class="fas fa-book me-2"></i>मेरी रचनाएँ
+  </a>
+  <ul class="dropdown-menu dropdown-menu-end shadow" 
+      aria-labelledby="storiesDropdown" 
+      style="border: none; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); min-width: 240px; background-color: #fff;">
+    <li><a class="dropdown-item py-2" [routerLink]="['/user/creativity/new']" style="font-weight: 500;"><i class="fas fa-plus-circle me-3"></i>नई रचना लिखें</a></li>
+    <li><a class="dropdown-item py-2" [routerLink]="['/user/creativity/view']" style="font-weight: 500;"><i class="fas fa-eye me-3"></i>रचनाएँ देखें</a></li>
+    <li><a class="dropdown-item py-2" [routerLink]="['/user/creativity/view']" style="font-weight: 500;"><i class="fas fa-edit me-3"></i>रचनाएँ संपादित करें</a></li>
+  </ul>
+</li> 
+
+        <!-- Reports -->
+        <li class="nav-item">
+          <a class="nav-link text-white" [routerLink]="['/reports']" style="font-size: 1.1rem; font-weight: 500;">
+            <i class="fas fa-chart-bar me-2"></i>रिपोर्ट्स
+          </a>
+        </li>
+
+        <!-- User Info & Avatar -->
+        <li class="nav-item d-flex align-items-center">
+          <div class="user-avatar rounded-circle d-flex align-items-center justify-content-center me-2" 
+               [style.width.px]="42" [style.height.px]="42" 
+               [style.background-color]="getUserColor()" 
+               style="color: white; font-weight: bold; font-size: 1.2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.15);">
+            <span>{{ getUserInitials() }}</span>
+          </div>
+          <span class="text-white" style="font-weight: 500; font-size: 1.05rem; white-space: nowrap;">
+            स्वागत है, {{ user?.name || 'User' }}!
+          </span>
+        </li>
+
+        <!-- Logout -->
+        <li class="nav-item">
+          <button class="btn btn-outline-light ms-lg-3" (click)="logOut()" style="font-weight: 600; border-radius: 50px; padding: 8px 24px; border-width: 2px;">
+            <i class="fas fa-sign-out-alt me-2"></i>लॉगआउट
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<style>
+  /* Additional Header Styling for Consistency */
+  .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.95%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  }
+
+  .dropdown-menu {
+    background-color: white;
+    border: none;
+  }
+
+  .dropdown-item {
+    color: #333;
+    font-weight: 500;
+  }
+
+  .dropdown-item:hover {
+    background-color: #f8f9fa;
+    color: #667eea;
+  }
+
+  .dropdown-item.text-danger:hover {
+    background-color: #fee;
+    color: #dc3545;
+  }
+
+  .btn-outline-light:hover {
+    background-color: rgba(255,255,255,0.15);
+    border-color: white;
+  }
+
+  @media (max-width: 991px) {
+    .navbar-nav {
+      padding: 1rem 0;
+      background: rgba(0,0,0,0.1);
+      border-radius: 12px;
+      margin-top: 1rem;
+    }
+
+    .nav-item {
+      text-align: center;
+    }
+
+    .btn-outline-light {
+      width: 100%;
+      margin-top: 1rem;
+    }
+  }
+</style>

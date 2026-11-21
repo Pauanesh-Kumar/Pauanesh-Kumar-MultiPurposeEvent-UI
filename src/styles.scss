@@ -1,1 +1,399 @@
 /* You can add global styles to this file, and also import other style files */
+html, body { 
+  height: 100%; 
+  margin: 0; 
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+footer {
+  margin-top: auto !important;   /* FOOTER हमेशा नीचे */
+  flex-shrink: 0;
+}
+.hover-warning:hover {
+  color: #ffc107 !important;
+  text-decoration: underline;
+}
+.hero {
+  background-size: cover;
+  background-position: center;
+  color: white;
+  text-align: center;
+}
+.footer-wave {
+  background: linear-gradient(180deg, #0f3b4e 0%, #0a2b3a 100%);
+  position: relative;
+  color: white;
+  overflow: hidden;
+}
+
+/* ऊपर की लहर */
+.wave {
+  z-index: 1 !important;
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 80px;
+  background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1440 120" xmlns="http://www.w3.org/2000/svg"><path fill="%231e6d83" d="M0,0 C320,80 1120,40 1440,0 L1440,120 L0,120 Z"></path></svg>');
+  background-size: cover;
+}
+
+/* टेक्स्ट को आगे लाओ */
+footer .container {
+  position: relative;
+  z-index: 2 !important;
+}
+
+/* होवर इफ़ेक्ट */
+.hover-gold:hover { color: #ffc107 !important; transition: 0.3s; }
+
+/* फॉर्म स्टाइल */
+form input { border: 1px solid #ffc107; background: #0f354e; color: white; }
+form input::placeholder { color: #aaa; }
+
+/* मोबाइल में छोटा */
+@media (max-width: 768px) {
+  .wave { height: 50px; }
+}
+
+/* सुनहरा ग्लो */
+.glow-footer::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(255,215,0,0.15), transparent 70%);
+  pointer-events: none;
+}
+
+/* PREMIUM ROYAL FOOTER */
+.footer-royal {
+  background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+  color: #e0e0ff;
+  position: relative;
+  overflow: hidden;
+  border-top: 4px solid #7b68ee;
+  box-shadow: 0 -15px 40px rgba(123, 104, 238, 0.4);
+}
+
+/* रॉयल वेव (चमकती) */
+.royal-wave {
+  position: absolute;
+  top: 0; left: 0; width: 200%; height: 120px;
+  background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1440 120" xmlns="http://www.w3.org/2000/svg"><path fill="%237b68ee" fill-opacity="0.6" d="M0,0 C320,100 1120,20 1440,60 L1440,120 L0,120 Z"></path></svg>');
+  background-size: cover;
+  animation: waveFlow 15s linear infinite;
+}
+
+/* चमकती लकीर */
+.royal-wave::before {
+  content: "";
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: shimmer 6s infinite;
+}
+
+/* गोल्डन टेक्स्ट */
+.footer-royal h2, .footer-royal h5 {
+  color: #ffd700 !important;
+  text-shadow: 0 0 15px #ffd700, 0 0 30px #7b68ee;
+}
+
+/* लिंक होवर */
+.footer-royal a {
+  color: #b0b0ff !important;
+  transition: all 0.3s;
+}
+.footer-royal a:hover {
+  color: #ffd700 !important;
+  text-shadow: 0 0 10px #ffd700;
+  transform: translateY(-2px);
+}
+
+/* एनिमेशन */
+@keyframes waveFlow { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+@keyframes shimmer { 0% { left: -100%; } 100% { left: 100%; } }
+
+// .btn-signup {
+//   display: inline-flex;
+//   align-items: center;
+//   justify-content: center;
+//   padding: 0.75rem 2rem;
+//   font-size: 1.125rem;
+//   font-weight: 600;
+//   color: #ffffff;
+//   background: linear-gradient(90deg, #ec4899 0%, #f97316 100%);
+//   border-radius: 9999px;
+//   box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+//   transition: all 0.3s;
+//   cursor: pointer;
+// }
+
+// .btn-signup:hover {
+//   background: linear-gradient(90deg, #db2777 0%, #fb923c 100%);
+//   box-shadow: 0 15px 25px rgba(0,0,0,0.15);
+// }
+
+// .btn-signup:disabled {
+//   opacity: 0.6;
+//   cursor: not-allowed;
+// }
+
+.btn-signup:focus {
+  outline: none;
+  box-shadow: 0 0 0 8px rgba(236,72,153,0.18);
+}
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.animate-slide-in { animation: slide-in .4s ease-out forwards; }
+
+/* Prevent any hidden space when errorMessage is null */
+div[role="alert"] { display: none; }
+@if (errorMessage) { div[role="alert"] { display: flex; } }
+
+.message-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem; /* gap-2 = 0.5rem */
+  padding-left: 1.25rem;   /* px-5 */
+  padding-right: 1.25rem;
+  padding-top: 0.625rem;   /* py-2.5 */
+  padding-bottom: 0.625rem;
+
+  background-image: linear-gradient(to right, #ec4899, #f97316); /* from-pink-500 to-orange-500 */
+  color: #ffffff; /* text-white */
+  border-radius: 9999px; /* rounded-full */
+  font-size: 0.875rem; /* text-sm */
+  font-weight: 500; /* font-medium */
+
+  /* Animation: slide-in from left */
+  animation: slideIn 0.6s ease-out forwards;
+
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); /* shadow-md */
+}
+
+/* Keyframes for animate-slide-in (assumes sliding in from left) */
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+.warning-icon {
+  width: 1rem; height: 1rem; flex-shrink: 0; position: relative; display: inline-block;
+}
+.warning-icon::before {
+  content: ''; position: absolute; inset: 0; border: 2px solid currentColor; border-radius: 50%; box-sizing: border-box;
+}
+.warning-icon::after {
+  content: ''; position: absolute; top: 50%; left: 50%; width: 2px; height: 2px; background: transparent;
+  box-shadow: 0 0 0 2px currentColor, 4px 4px 0 0 currentColor, 4px -4px 0 0 currentColor, -4px 4px 0 0 currentColor, -4px -4px 0 0 currentColor;
+  transform: translate(-50%, -50%);
+}
+
+.whitespace-nowrap {
+  white-space: nowrap;
+}
+.form-actions {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.btn-signup {
+  padding: 14px 48px;
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+  background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+  transition: all 0.3s ease;
+  min-width: 180px;
+}
+
+.btn-signup:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(255, 107, 107, 0.5);
+}
+
+.btn-signup:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.error-pill {
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 28px;
+  background: linear-gradient(135deg, #ff4747, #ff8e53);
+  color: white;
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: 50px;
+  box-shadow: 0 10px 30px rgba(255, 71, 71, 0.35);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  animation: slideDown 0.5s ease-out;
+  z-index: 10;
+  white-space: nowrap;
+}
+
+.warning-icon {
+  width: 22px;
+  height: 22px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='white' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L2 21h20L12 2zm0 4l7 13H5l7-13zm0 5v4h-2v-4h2zm0 6h-2v2h2v-2z'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.error-pulse {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 10px 30px rgba(255, 71, 71, 0.35); }
+  50%      { box-shadow: 0 15px 40px rgba(255, 71, 71, 0.6); }
+}
+/* Pure CSS Spinner - No SVG needed */
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top: 3px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.button-text {
+  font-weight: bold;
+}
+// ───────────────────────────────
+//  Message Pills – Pure SCSS/CSS
+// ───────────────────────────────
+
+$error-color:    linear-gradient(135deg, #ff4747, #ff6b6b);
+$success-color:  linear-gradient(135deg, #10b981, #34d399);
+$info-color:     linear-gradient(135deg, #3b82f6, #60a5fa);
+
+.error-pill,
+.success-pill,
+.info-pill {
+  // Tailwind’s px-6 py-4 → 1.5rem horizontal, 1rem vertical
+  padding: 1rem 1.5rem;
+
+  // rounded-full
+  border-radius: 9999px;
+
+  // text-white + font-medium
+  color: white;
+  font-weight: 600;
+  font-size: 15px;
+
+  // shadow-2xl
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3),
+              0 10px 10px -5px rgba(0, 0, 0, 0.2);
+
+  // Custom animation (you can keep your existing one or use this)
+  animation: slideDown 0.6s ease-out forwards;
+
+  // flex + center + gap
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  // min-width + backdrop blur
+  min-width: 300px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px); // Safari support
+
+  // Gradient backgrounds
+  &.error-pill   { background: $error-color; }
+  &.success-pill { background: $success-color; }
+  &.info-pill    { background: $info-color; }
+
+  // Optional: subtle inner glow
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+// ───────────────────────────────
+//  Animation (same as before)
+// ───────────────────────────────
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.error-pill   { background: linear-gradient(135deg, #ff4747, #ff6b6b); }
+.success-pill { background: linear-gradient(135deg, #10b981, #34d399); }
+.info-pill    { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
+
+.warning-icon,
+.success-icon,
+.info-icon {
+  // w-6 h-6 → 1.5rem × 1.5rem
+  width: 1.5rem;
+  height: 1.5rem;
+
+  // rounded-full
+  border-radius: 50%;
+
+  // bg-white
+  background-color: white;
+
+  // flex + items-center + justify-center
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  // font-bold + text-lg
+  font-weight: bold;
+  font-size: 1.125rem;        // text-lg = 18px
+  line-height: 1;
+
+  // Individual text colors
+  &.warning-icon { color: #dc2626; }  // text-red-600
+  &.success-icon { color: #16a34a; }  // text-green-600
+  &.info-icon    { color: #2563eb; }  // text-blue-600
+
+  // Optional: small inner shadow for depth
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+
+@keyframes animate-slide-down {
+  from { transform: translate(-50%, -100px); opacity: 0; }
+  to   { transform: translate(-50%, 0); opacity: 1; }
+}
+.animate-slide-down { animation: animate-slide-down 0.6s ease-out; }

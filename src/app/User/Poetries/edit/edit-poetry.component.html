@@ -1,0 +1,60 @@
+<section class="container py-5">
+  <div class="mx-auto" style="max-width: 860px">
+    <h1 class="h2 mb-4">रचना संपादित करें</h1>
+    <div *ngIf="errorMessage" class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+    <div *ngIf="isLoading" class="text-center py-5" role="status">रचना लोड हो रही है…</div>
+
+    <form *ngIf="isLoaded" [formGroup]="poemForm" (ngSubmit)="onSubmit()" class="card card-body shadow-sm gap-3">
+      <div>
+        <label for="edit-type" class="form-label">रचना का प्रकार</label>
+        <select id="edit-type" class="form-select" formControlName="type">
+          <option value="Poetry">कविता</option><option value="Story">कहानी</option>
+          <option value="Song">गीत</option><option value="VisualArt">दृश्य कला</option>
+          <option value="Photography">फोटोग्राफी</option><option value="Other">अन्य</option>
+        </select>
+      </div>
+      <div>
+        <label for="edit-media" class="form-label">मीडिया लिंक (वैकल्पिक)</label>
+        <input id="edit-media" type="url" class="form-control" formControlName="mediaUrl" maxlength="2048">
+      </div>
+      <div>
+        <label for="edit-title" class="form-label">शीर्षक</label>
+        <input id="edit-title" class="form-control" formControlName="title" maxlength="200" required>
+        <div *ngIf="poemForm.get('title')?.touched && poemForm.get('title')?.invalid" class="text-danger small">शीर्षक आवश्यक है और २०० अक्षरों से अधिक नहीं होना चाहिए।</div>
+      </div>
+      <div>
+        <label for="edit-content" class="form-label">रचना या विवरण</label>
+        <textarea id="edit-content" rows="12" class="form-control" formControlName="content" maxlength="20000" required></textarea>
+        <div *ngIf="poemForm.get('content')?.touched && poemForm.get('content')?.invalid" class="text-danger small">रचना का विवरण आवश्यक है।</div>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label for="edit-category" class="form-label">श्रेणी</label>
+          <input id="edit-category" class="form-control" formControlName="category" maxlength="100">
+        </div>
+        <div class="col-md-6">
+          <label for="edit-tags" class="form-label">टैग्स</label>
+          <input id="edit-tags" class="form-control" formControlName="tags" maxlength="1000">
+        </div>
+        <div class="col-md-6">
+          <label for="edit-dedication" class="form-label">समर्पण</label>
+          <input id="edit-dedication" class="form-control" formControlName="dedication" maxlength="500">
+        </div>
+        <div class="col-md-6">
+          <label for="edit-mood" class="form-label">मनोदशा</label>
+          <input id="edit-mood" class="form-control" formControlName="mood" maxlength="100">
+        </div>
+      </div>
+      <fieldset>
+        <legend class="fs-6">प्रकाशन स्थिति</legend>
+        <label class="me-3"><input type="radio" formControlName="status" value="Public"> सार्वजनिक</label>
+        <label class="me-3"><input type="radio" formControlName="status" value="Private"> निजी</label>
+        <label><input type="radio" formControlName="status" value="Draft"> ड्राफ्ट</label>
+      </fieldset>
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary" [disabled]="poemForm.invalid || isSubmitting">{{ isSubmitting ? 'सहेजा जा रहा है…' : 'बदलाव सहेजें' }}</button>
+        <a class="btn btn-outline-secondary" routerLink="/user/creativity/view">रद्द करें</a>
+      </div>
+    </form>
+  </div>
+</section>

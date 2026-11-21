@@ -1,0 +1,146 @@
+.premium-navbar {
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  box-shadow: 0 8px 32px rgba(30, 60, 114, 0.4);
+  backdrop-filter: blur(10px);
+  border-bottom: 3px solid #00d4ff;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+/* LOGO */
+.logo-glow {
+  height: 50px;
+  border-radius: 50%;
+  padding: 5px;
+  background: white;
+  box-shadow: 0 0 20px #00d4ff, 0 0 40px #0099cc;
+  transition: 0.5s;
+}
+.logo-glow:hover {
+  transform: rotate(360deg) scale(1.1);
+  box-shadow: 0 0 30px #00ffcc;
+}
+
+/* BRAND TEXT */
+.brand-title {
+  font-size: 1.8rem;
+  font-weight: 900;
+  background: linear-gradient(45deg, #ffd700, #ff6b6b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+.brand-tag {
+  color: #a0e7ff;
+  font-style: italic;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}
+
+/* TOGGLER */
+.toggler-icon {
+  width: 30px; height: 3px;
+  background: #ffd700;
+  position: relative;
+  border-radius: 3px;
+  transition: 0.4s;
+}
+.toggler-icon::before, .toggler-icon::after {
+  content: '';
+  position: absolute;
+  width: 100%; height: 100%;
+  background: #ffd700;
+  border-radius: 3px;
+}
+.toggler-icon::before { top: -10px; }
+.toggler-icon::after { top: 10px; }
+
+/* MENU */
+.nav-menu {
+  transition: 0.4s;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* BUTTONS */
+.nav-btn {
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+.login {
+  background: transparent;
+  border: 2px solid #00d4ff;
+  color: #00d4ff;
+}
+.login:hover {
+  background: #00d4ff;
+  color: white;
+  box-shadow: 0 0 20px #00d4ff;
+}
+.signup {
+  background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+  color: white;
+  border: none;
+}
+.signup:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(255, 107, 107, 0.4);
+}
+.logout {
+  background: #ff4757;
+  color: white;
+}
+
+/* USER WELCOME */
+.user-welcome {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #a0e7ff;
+  font-size: 1rem;
+}
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid #ffd700;
+  object-fit: cover;
+}
+.badge-admin {
+  background: #ffd700;
+  color: #1e3c72;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  margin-left: 5px;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .nav-menu { 
+    position: fixed;
+    top: 80px; left: 0; right: 0;
+    background: rgba(30, 60, 114, 0.98);
+    backdrop-filter: blur(10px);
+    padding: 2rem;
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  .nav-menu.open {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  .nav-links {
+    flex-direction: column;
+    text-align: center;
+  }
+}

@@ -1,59 +1,51 @@
-# AppPresentation
+# App.Presentation - Angular UI
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.4.
+An Angular 20 client for the [Multi-Purpose Event backend](https://github.com/Pauanesh-Kumar/MultiPurposeEventSolution). This is a separate application and Git repository; it communicates with the ASP.NET Core API over HTTP. The backend repository does not contain this UI.
 
-## Development server
+## Features and current scope
 
-To start a local development server, run:
+- User registration and sign-in against the backend authentication endpoints.
+- Authenticated authors can create, list, filter, edit and delete creative work. Types are Poetry, Story, Song, VisualArt, Photography and Other; status is Public, Private or Draft.
+- The API enforces ownership and visibility. An optional media URL is a link; media uploading is not implemented.
+- The UI has public, user and admin areas. Some dashboard/report and cover-design content is illustrative; those workflows are not complete.
+- Old `/user/poetries/...` links redirect to `/user/creativity/...`. Some internal component, model and service names retain the earlier Poetry naming.
 
-```bash
-ng serve
+## Project structure
+
+```text
+src/app/
+  Public/          Home, sign-in and registration pages
+  User/            Author dashboard and creative-work screens
+  Admin/           Admin layout and dashboard
+  Services/        Authentication, Creativity API and utilities
+  Models/          API request and response types
+  Guards/          Route guards
+  Interceptors/    HTTP interceptor
+src/environments/  Client-side API configuration
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Local setup
 
-## Code scaffolding
+Install a Node.js version supported by Angular 20 and npm. Start the backend separately; follow its README to configure JWT and SQL Server and prepare the Creativity table. In `src/environments/environment.ts`, set `apiAddress` to the backend API base URL without a trailing slash; the default is `http://localhost:5000/api`. Match the URL and port to the running backend.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```powershell
+npm ci
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Open `http://localhost:4200/`. For a production build, configure the actual deployment environment and HTTPS endpoint. The current Angular build configuration does not automatically replace `environment.ts` with `environment.prod.ts`.
 
-```bash
-ng generate --help
+Browser-delivered environment values are public, not a secret store. The existing client-side encryption key is a placeholder and cannot protect secrets; do not put credentials or private keys in the UI.
+
+## Build and tests
+
+```powershell
+npm run build
+npm test -- --watch=false
 ```
 
-## Building
+Karma requires a compatible Chrome installation. The Creativity service tests pass in Chrome Headless; the full suite currently has failing older component/service tests because their test setup does not provide zoneless change detection. The existing bundle exceeds the 500 kB warning budget. End-to-end tests and production deployment configuration are not provided.
 
-To build the project run:
+## Backend integration
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+The UI uses `POST /api/Token/generate-token` and `/api/Creativity` endpoints. Create and update send the creativity `type`; updates also send `status`. The backend wraps JSON in `Success`, `Data`, and `Message`. See the backend README for endpoint details, database setup, migration limitations and security requirements.
