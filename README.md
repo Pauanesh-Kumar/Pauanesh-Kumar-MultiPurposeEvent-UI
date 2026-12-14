@@ -2,11 +2,13 @@
 
 An Angular 20 frontend for account access and a type-aware creative-work workspace. The UI and the ASP.NET Core API are independent applications with separate repositories and deployment lifecycles.
 
-**Repositories:** [Angular UI](https://github.com/Pauanesh-Kumar/Pauanesh-Kumar-MultiPurposeEvent-UI) | [Backend API](https://github.com/Pauanesh-Kumar/MultiPurposeEventSolution)
+**Repositories:** [Angular UI](https://github.com/Pauanesh-Kumar/Pauanesh-Kumar-MultiPurposeEvent-UI) | [Backend API](https://github.com/Pauanesh-Kumar/MultiPurposeEventSolution) | [AI service](https://github.com/Pauanesh-Kumar/MultiPurposeEvent.Ai/tree/CoreMvcRepository)
 
 ![Angular UI portfolio overview](docs/angular-portfolio.png)
 
 [Animated portfolio GIF](docs/angular-portfolio.gif) | [Architecture and workflow documentation](docs/architecture.md)
+
+For the complete integrated system, see [architecture](https://github.com/Pauanesh-Kumar/MultiPurposeEvent.Ai/blob/CoreMvcRepository/docs/ARCHITECTURE.md), [developer guide](https://github.com/Pauanesh-Kumar/MultiPurposeEvent.Ai/blob/CoreMvcRepository/docs/DEVELOPER-GUIDE.md), [integration setup](https://github.com/Pauanesh-Kumar/MultiPurposeEvent.Ai/blob/CoreMvcRepository/docs/MULTIPURPOSE-INTEGRATION.md), and [testing and expected results](https://github.com/Pauanesh-Kumar/MultiPurposeEvent.Ai/blob/CoreMvcRepository/docs/TESTING-AND-RESULTS.md). The browser calls the main API, which calls the AI service server-to-server; browser configuration must not contain AI keys.
 
 ## What the UI does
 
@@ -61,7 +63,7 @@ docs/                  Architecture and portfolio visuals
 
 1. Install a Node.js version supported by Angular 20 and npm.
 2. Start the [backend](https://github.com/Pauanesh-Kumar/MultiPurposeEventSolution) separately, configure its JWT and SQL Server settings, and prepare the Creativity table as described in its README.
-3. Set `apiAddress` in `src/environments/environment.ts` to the running API base URL without a trailing slash; the default is `http://localhost:5000/api`.
+3. Set `apiAddress` in `src/environments/environment.ts` to the running main API base URL without a trailing slash; the current local default is `https://localhost:7074/api`. For questions, writing review and AI sentiment also configure and start the AI service as described in the integration guide.
 4. From this repository's root run:
 
 ```powershell
