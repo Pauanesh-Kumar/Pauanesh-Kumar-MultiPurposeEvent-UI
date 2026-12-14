@@ -1,0 +1,90 @@
+<section aria-labelledby="creativity-heading">
+  <h2 id="creativity-heading" class="text-center mb-4">नवीनतम सार्वजनिक रचनाएँ</h2>
+  <div class="feed-layout" [class.single]="itemId !== undefined">
+    @if (itemId === undefined) {
+      <nav class="type-menu" aria-label="रचना के प्रकार">
+        <h3>रचना के प्रकार</h3>
+        @for (type of types; track type.label) {
+          <button type="button" [class.active]="selectedType === type.value" [attr.aria-pressed]="selectedType === type.value" (click)="selectType(type.value)">{{ type.label }}</button>
+        }
+      </nav>
+    }
+    <div class="feed-content">
+  @if (itemId === undefined && visitorId) { <app-poetry-recommendations [visitorId]="visitorId"></app-poetry-recommendations> }
+  @if (storageUnavailable) { <p class="alert alert-warning">ब्राउज़र स्टोरेज उपलब्ध नहीं है; पसंद इस सत्र के बाद याद नहीं रहेगी।</p> }
+  @if (error) { <div class="alert alert-danger" role="alert">{{ error }} <button type="button" class="btn btn-sm btn-outline-danger" (click)="load()">पुनः प्रयास करें</button></div> }
+  @if (loading && !items.length) { <p role="status">रचनाएँ लोड हो रही हैं...</p> }
+  @if (!loading && !error && !items.length) { <p>कोई सार्वजनिक रचना नहीं मिली।</p> }
+  @for (item of items; track item.id) {
+    <article class="creation-card mb-4" [attr.data-type]="item.type" [id]="'creativity-' + item.id">
+      <div class="creation-canvas">
+        <p class="creation-type">{{ item.type }}</p>
+        <h3 class="creation-title">{{ item.title }}</h3>
+        <p class="creation-author">{{ item.authorName }} · {{ item.createdAt | date:'mediumDate' }}</p>
+        <p class="creation-text">{{ item.content }}</p>
+        @if (item.category) { <p>{{ item.category }}</p> }
+        @if (item.mediaUrl) { <p><a [href]="item.mediaUrl" target="_blank" rel="noopener noreferrer">मीडिया देखें</a></p> }
+        <app-creation-media [id]="item.id" [isPublic]="true"></app-creation-media>
+        <div class="reaction-area">
+          @if (pickerFor === item.id) {
+            <div class="reaction-popup" role="menu" aria-label="अपनी प्रतिक्रिया चुनें">
+              @for (reaction of reactions; track reaction.value) {
+                <button type="button" role="menuitem" class="popup-reaction" [class.selected]="item.reaction === reaction.value" [attr.aria-label]="reaction.label" [title]="reaction.label" (click)="choose(item, reaction.value)"><span class="emoji" aria-hidden="true">{{ reaction.symbol }}</span><span class="popup-label">{{ reaction.label }}</span></button>
+              }
+            </div>
+          }
+          <button type="button" class="like-button" [class.active]="!!item.reaction" [disabled]="states[item.id].liking" aria-haspopup="menu" [attr.aria-expanded]="pickerFor === item.id" [attr.aria-label]="reactionOf(item).label + ' (अन्य प्रतिक्रियाओं के लिए देर तक दबाएँ)'" (pointerdown)="pressStart(item)" (pointerup)="pressEnd()" (pointerleave)="pressEnd()" (pointercancel)="pressEnd()" (contextmenu)="$event.preventDefault()" (keydown)="onKey(item, $event)" (click)="onLikeClick(item)">
+            <span class="emoji" aria-hidden="true">{{ item.reaction ? reactionOf(item).symbol : '👍' }}</span>
+            <span>{{ reactionOf(item).label }}</span>
+          </button>
+          <span class="reaction-summary" [attr.title]="item.likeCount + ' प्रतिक्रियाएँ'">
+            @for (symbol of topReactions(item); track symbol) { <span class="emoji" aria-hidden="true">{{ symbol }}</span> }
+            {{ item.likeCount }}
+          </span>
+        </div>
+        <div class="d-flex flex-wrap gap-2 align-items-center mt-3">
+          <button type="button" class="btn btn-outline-secondary" [attr.aria-expanded]="states[item.id].commentsVisible" (click)="toggleComments(item)">टिप्पणियाँ ({{ item.commentCount }})</button>
+          <a class="social whatsapp" [href]="shareUrl(item, 'whatsapp')" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp पर साझा करें" title="WhatsApp पर साझा करें"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>
+          <a class="social facebook" [href]="shareUrl(item, 'facebook')" target="_blank" rel="noopener noreferrer" aria-label="Facebook पर साझा करें" title="Facebook पर साझा करें"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+          <a class="social social-x" [href]="shareUrl(item, 'x')" target="_blank" rel="noopener noreferrer" aria-label="X पर साझा करें" title="X पर साझा करें"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
+          <a [routerLink]="['/creativity', item.id]">रचना का लिंक</a>
+        </div>
+        @if (states[item.id].error) { <p class="text-danger mt-2" role="alert">{{ states[item.id].error }}</p> }
+        @if (states[item.id].commentsVisible) {
+          <div class="mt-3">
+            <h4>टिप्पणियाँ</h4>
+            @if (states[item.id].commentsLoading) { <p role="status">लोड हो रहा है...</p> }
+            @if (!states[item.id].commentsLoading && !states[item.id].comments.length) { <p>अभी कोई टिप्पणी नहीं है।</p> }
+            @for (comment of states[item.id].comments; track comment.id) {
+              <div class="comment-thread border-bottom py-2">
+                <strong>{{ comment.name }}</strong> <small class="text-muted">{{ comment.createdAt | date:'medium' }}</small>
+                <p class="mb-1" style="white-space: pre-wrap">{{ comment.content }}</p>
+                <button type="button" class="btn btn-link btn-sm p-0" (click)="states[item.id].replyTo = comment">जवाब दें</button>
+                <div class="replies">
+                  @if (states[item.id].replies[comment.id].loading) { <p role="status">जवाब लोड हो रहे हैं...</p> }
+                  @for (reply of states[item.id].replies[comment.id].comments; track reply.id) {
+                    <div class="reply"><strong>{{ reply.name }}</strong> <small class="text-muted">{{ reply.createdAt | date:'medium' }}</small><p class="mb-0" style="white-space: pre-wrap">{{ reply.content }}</p></div>
+                  }
+                  @if (states[item.id].replies[comment.id].error) { <p class="text-danger" role="alert">{{ states[item.id].replies[comment.id].error }} <button type="button" class="btn btn-link btn-sm" (click)="loadReplies(item, comment.id)" [disabled]="states[item.id].submitting">पुनः प्रयास करें</button></p> }
+                  @if (states[item.id].replies[comment.id].hasMore) { <button type="button" class="btn btn-link btn-sm" (click)="loadReplies(item, comment.id)" [disabled]="states[item.id].replies[comment.id].loading || states[item.id].submitting">और जवाब</button> }
+                </div>
+              </div>
+            }
+            @if (states[item.id].hasMoreComments) { <button type="button" class="btn btn-link" (click)="loadComments(item)" [disabled]="states[item.id].commentsLoading || states[item.id].submitting">और टिप्पणियाँ</button> }
+            <form class="mt-3" (ngSubmit)="addComment(item)">
+              @if (states[item.id].replyTo; as parent) { <p>{{ parent.name }} को जवाब <button type="button" class="btn btn-link btn-sm" (click)="states[item.id].replyTo = null">रद्द करें</button></p> }
+              <label [for]="'name-' + item.id" class="form-label">आपका नाम</label>
+              <input [id]="'name-' + item.id" class="form-control mb-2" name="name" [(ngModel)]="states[item.id].name" required maxlength="100">
+              <label [for]="'comment-' + item.id" class="form-label">टिप्पणी</label>
+              <textarea [id]="'comment-' + item.id" class="form-control mb-2" name="content" [(ngModel)]="states[item.id].content" required maxlength="2000"></textarea>
+              <button type="submit" class="btn btn-primary" [disabled]="states[item.id].submitting || states[item.id].commentsLoading || !states[item.id].name.trim() || !states[item.id].content.trim() || (states[item.id].replyTo && states[item.id].replies[states[item.id].replyTo!.id].loading)">{{ states[item.id].replyTo ? 'जवाब भेजें' : 'टिप्पणी भेजें' }}</button>
+            </form>
+          </div>
+        }
+      </div>
+    </article>
+  }
+  @if (hasMore) { <button type="button" class="btn btn-outline-primary" (click)="load()" [disabled]="loading">और रचनाएँ</button> }
+    </div>
+  </div>
+</section>

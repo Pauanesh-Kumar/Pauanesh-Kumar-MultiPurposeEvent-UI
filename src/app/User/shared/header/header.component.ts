@@ -14,31 +14,30 @@ export class HeaderComponent {
   private authService = inject(AuthService);
   private router = inject(Router);
 
-  user: JwtPayload | any;
+  get user(): JwtPayload | null {
+    return this.authService.currentUser();
+  }
 
-  /** Inserted by Angular inject() migration for backwards compatibility */
-  constructor(...args: unknown[]);
-  constructor() {
-    this.user = this.authService.currentUser;
+  get displayName(): string {
+    const user = this.user;
+    const name: unknown = user?.name ?? user?.['unique_name'] ?? user?.['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'];
+    return typeof name === 'string' && name.trim() ? name.trim() : 'User';
   }
 
   logOut() {
     this.authService.logout();
-    this.user = this.authService.currentUser;
     return this.router.navigate(['/login']);
   }
   getUserInitials(): string {
-    if (!this.user?.name) return 'U';
-    const names = this.user.name.trim().split(' ');
+    const names = this.displayName.split(/\s+/);
     return (names[0]?.charAt(0) || '') + (names[1]?.charAt(0) || '');
   }
 
   getUserColor(): string {
-    // Simple hash-based color generator for the avatar background (customize as needed)
-    if (!this.user?.name) return '#6c757d'; // Default gray
+    const name = this.displayName;
     let hash = 0;
-    for (let i = 0; i < this.user.name.length; i++) {
-      hash = this.user.name.charCodeAt(i) + ((hash << 5) - hash);
+    for (let i = 0; i < name.length; i++) {
+      hash = name.charCodeAt(i) + ((hash << 5) - hash);
     }
     const colors = [
       '#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEAA7',

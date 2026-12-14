@@ -1,7 +1,7 @@
 <nav class="navbar navbar-expand-lg navbar-dark shadow-sm fixed-top" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 70px; z-index: 1030;">
   <div class="container-fluid">
     <!-- Logo & Brand -->
-    <a class="navbar-brand d-flex align-items-center" [routerLink]="['/dashboard']" style="color: white; font-weight: bold; font-size: 1.6rem; text-decoration: none;">
+    <a class="navbar-brand d-flex align-items-center" [routerLink]="['/user/dashboard']" style="color: white; font-weight: bold; font-size: 1.6rem; text-decoration: none;">
       <img src="assets/images/logo.png" alt="Logo" style="height: 45px; margin-right: 12px;">
       साहित्य दर्पण डैशबोर्ड
     </a>
@@ -36,12 +36,11 @@
   </ul>
 </li> 
 
-        <!-- Reports -->
         <li class="nav-item">
-          <a class="nav-link text-white" [routerLink]="['/reports']" style="font-size: 1.1rem; font-weight: 500;">
-            <i class="fas fa-chart-bar me-2"></i>रिपोर्ट्स
-          </a>
+          <a class="nav-link text-white" [routerLink]="['/']" style="font-size: 1.1rem; font-weight: 500;">सार्वजनिक रचनाएँ</a>
         </li>
+        <li class="nav-item"><a class="nav-link text-white" [routerLink]="['/questions']">AI प्रश्नोत्तर</a></li>
+        <li class="nav-item"><a class="nav-link text-white" [routerLink]="['/messages']">संदेश</a></li>
 
         <!-- User Info & Avatar -->
         <li class="nav-item d-flex align-items-center">
@@ -52,7 +51,7 @@
             <span>{{ getUserInitials() }}</span>
           </div>
           <span class="text-white" style="font-weight: 500; font-size: 1.05rem; white-space: nowrap;">
-            स्वागत है, {{ user?.name || 'User' }}!
+            स्वागत है, {{ displayName }}!
           </span>
         </li>
 

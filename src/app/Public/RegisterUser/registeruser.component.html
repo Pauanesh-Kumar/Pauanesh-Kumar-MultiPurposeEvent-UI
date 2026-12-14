@@ -16,7 +16,7 @@
       <input type="text" class="form-control" name="email" formControlName="email" />
       <div *ngIf="
           userForm.controls['email'].errors &&
-          (form.submitted || userForm.controls['email'].dirty)
+          (form.submitted || userForm.controls['email'].dirty || userForm.controls['email'].touched)
         " class="text-danger">
         <span [hidden]="!userForm.controls['email']?.hasError('required')">Please Enter Email</span>
         <span [hidden]="
@@ -26,6 +26,9 @@
             )">
           Please Enter Correct Email
         </span>
+        @if (userForm.controls['email'].hasError('duplicate')) {
+          <span role="alert">{{ userForm.controls['email'].getError('duplicate') }}</span>
+        }
       </div>
     </div>
     <div class="form-group">

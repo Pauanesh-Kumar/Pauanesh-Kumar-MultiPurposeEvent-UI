@@ -80,10 +80,6 @@ export class RegisterUserComponent {
       : [formValue.userRoles || 'User']   // ← Force array
   };
 
-  console.log('Sending RegisterUserDto:', registerData);
-  // Output: { Name: "Pawanesh", Email: "...", UserRoles: ["User"] }
-
-  // Pass it to your service method
   this.authService.RegisterUser(registerData).subscribe({
     next: (response) => {
       this.isLoading = false;
@@ -96,16 +92,21 @@ export class RegisterUserComponent {
       this.isLoading = false;
       let msg = 'Registration failed. Please try again.';
 
+      // === Handle unreachable API / CORS failures ===
+      if (err.status === 0) {
+        msg = 'Cannot reach the API. Verify that it is running and that its URL and CORS origin are correct.';
+      }
       // === Handle 409 Conflict (Duplicate Email) ===
-      if (err.status === 409) {
+      else if (err.status === 409) {
+        const detail = err.error?.Data?.detail;
+        msg = typeof detail === 'string' && detail.trim()
+          ? detail
+          : 'This email is already registered.';
         const emailControl = this.userForm.get('email');
-        emailControl?.setErrors({ duplicate: true });
+        emailControl?.setErrors({ ...emailControl.errors, duplicate: msg });
         emailControl?.markAsTouched();
-
-        msg = err.error?.Data?.detail 
-          || err.error?.Message 
-          || 'This email is already registered.';
-      } 
+        return;
+      }
       // === Handle 400 Bad Request (Validation) ===
       else if (err.status === 400) {
         const errorDetail = err.error?.Data?.detail || err.error?.Message;
@@ -123,4 +124,3 @@ export class RegisterUserComponent {
 }
 }
 
-      

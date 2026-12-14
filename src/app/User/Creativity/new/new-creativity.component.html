@@ -10,7 +10,7 @@
           </div>
 
           <div class="card-body p-5">
-            <div *ngIf="errorMessage" class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+            <div *ngIf="errorMessage()" class="alert alert-danger" role="alert">{{ errorMessage() }}</div>
             <form [formGroup]="poemForm" (ngSubmit)="onSubmit()" novalidate>
               <div class="mb-4">
                 <label for="type" class="form-label fw-bold text-primary">रचना का प्रकार</label>
@@ -23,6 +23,12 @@
               <div class="mb-4">
                 <label for="mediaUrl" class="form-label fw-bold text-primary">मीडिया लिंक (वैकल्पिक)</label>
                 <input type="url" id="mediaUrl" class="form-control" formControlName="mediaUrl" placeholder="https://...">
+              </div>
+              <div class="mb-4">
+                <label for="media-file" class="form-label fw-bold text-primary">फ़ोटो, वीडियो या दस्तावेज़ (वैकल्पिक)</label>
+                <input id="media-file" type="file" class="form-control" [accept]="mediaAccept" (change)="onFileSelected($event)">
+                <small>JPG, PNG, WebP, MP4, WebM, PDF या DOCX; अधिकतम 25 MB। एक फ़ाइल प्रति रचना।</small>
+                <p *ngIf="mediaError()" class="text-danger" role="alert">{{ mediaError() }}</p>
               </div>
               <!-- Title -->
               <div class="mb-4">
@@ -44,6 +50,7 @@
                   <span *ngIf="poemForm.get('content')?.errors?.['maxlength']">विवरण २०,००० अक्षरों से अधिक नहीं होना चाहिए</span>
                 </div>
               </div>
+              <app-writing-review [text]="poemForm.get('content')?.value || ''"></app-writing-review>
 
               <!-- Category & Tags -->
               <div class="row mb-4">
@@ -135,9 +142,9 @@
                 <button type="button" class="btn btn-outline-secondary btn-lg px-5 me-3" (click)="onCancel()">
                   रद्द करें
                 </button>
-                <button type="submit" class="btn btn-primary btn-lg px-5" [disabled]="poemForm.invalid || isSubmitting" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">
-                  <span *ngIf="!isSubmitting">रचना सहेजें</span>
-                  <span *ngIf="isSubmitting"><i class="fas fa-spinner fa-spin me-2"></i>सहेजा जा रहा...</span>
+                <button type="submit" class="btn btn-primary btn-lg px-5" [disabled]="poemForm.invalid || isSubmitting() || !!mediaError()" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">
+                  <span *ngIf="!isSubmitting()">रचना सहेजें</span>
+                  <span *ngIf="isSubmitting()"><i class="fas fa-spinner fa-spin me-2"></i>सहेजा जा रहा...</span>
                 </button>
               </div>
 

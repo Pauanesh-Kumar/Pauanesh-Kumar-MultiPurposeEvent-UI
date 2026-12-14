@@ -9,6 +9,8 @@
 
     <!-- DESKTOP MENU -->
     <div class="desktop-menu">
+      <a class="btn-login" [routerLink]="['/questions']">AI प्रश्नोत्तर</a>
+      @if (user()) { <a class="btn-login" [routerLink]="['/messages']">संदेश</a> }
       @if (!user()) {
         <a class="btn-login" [routerLink]="['/login']">Login</a>
         <a class="btn-signup" [routerLink]="['/register']">Sign Up</a>
@@ -21,7 +23,8 @@
           @if (isAdmin()) {
             <span class="badge-admin">Admin</span>
           }
-          <a class="btn-logout" (click)="logOut()">Logout</a>
+          <a class="btn-login" [routerLink]="[isAdmin() ? '/admin' : '/user']">Dashboard</a>
+          <button type="button" class="btn-logout" (click)="logOut()">Logout</button>
         </div>
       }
     </div>
@@ -35,6 +38,8 @@
 
   <!-- MOBILE MENU -->
   <div class="mobile-menu" [class.show]="menuOpen">
+    <a [routerLink]="['/questions']" (click)="toggleMenu()">AI प्रश्नोत्तर</a>
+    @if (user()) { <a [routerLink]="['/messages']" (click)="toggleMenu()">संदेश</a> }
     @if (!user()) {
       <a [routerLink]="['/login']" (click)="toggleMenu()">Login</a>
       <a [routerLink]="['/register']" (click)="toggleMenu()">Sign Up</a>
@@ -48,7 +53,8 @@
           @if (isAdmin()) { <small class="text-warning"> (Admin)</small> }
         </div>
       </div>
-      <a (click)="logOut(); toggleMenu()">Logout</a>
+      <a [routerLink]="[isAdmin() ? '/admin' : '/user']" (click)="toggleMenu()">Dashboard</a>
+      <button type="button" class="mobile-logout" (click)="logOut(); toggleMenu()">Logout</button>
     }
   </div>
-</nav>  
+</nav>

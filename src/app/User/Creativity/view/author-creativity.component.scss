@@ -1,0 +1,10 @@
+@use '../../../Shared/creation-canvas';
+
+.author-feed { display: grid; gap: 1.5rem; max-width: 820px; margin-inline: auto; }
+.author-card { border: 1px solid #ffffffa6; box-shadow: 0 14px 40px #182f4b30; }
+.author-card .creation-canvas { padding: clamp(1.5rem, 5vw, 3.5rem); }
+.author-card-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.author-status { padding: .3rem .8rem; border-radius: 2rem; background: #fffaf0; color: #23375c; border: 1px solid #b5c3d7; font-size: .8rem; font-weight: 600; }
+.author-actions { display: flex; flex-wrap: wrap; gap: .5rem; padding-top: 1.25rem; border-top: 1px solid #23375c33; }
+.author-actions .btn { background-color: #ffffffc7; }
+.author-actions .btn:hover { color: #fff; }

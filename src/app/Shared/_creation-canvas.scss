@@ -1,0 +1,9 @@
+.creation-card { border-radius: 1.2rem; overflow: hidden; box-shadow: 0 8px 26px #182f4b24; }
+.creation-canvas { padding: clamp(1.2rem, 3vw, 2.5rem); color: #38291f; background: linear-gradient(135deg, #fff4e3, #f8ded0); }
+.creation-card[data-type='Story'] .creation-canvas { background: linear-gradient(135deg, #eaf5ee, #d5e8de); color: #173a2b; }
+.creation-card[data-type='Song'] .creation-canvas { background: linear-gradient(135deg, #f4edff, #e7dafa); color: #3a215d; }
+.creation-card[data-type='VisualArt'] .creation-canvas, .creation-card[data-type='Photography'] .creation-canvas { background: linear-gradient(135deg, #e8f4fa, #d2e7f2); color: #193d52; }
+.creation-type { text-transform: uppercase; letter-spacing: .12em; font-weight: 700; font-size: .75rem; }
+.creation-title { font-family: Georgia, serif; font-weight: 700; font-size: clamp(1.5rem, 4vw, 2.3rem); }
+.creation-author { opacity: .8; font-size: .9rem; }
+.creation-text { white-space: pre-wrap; overflow-wrap: anywhere; font-family: Georgia, serif; font-size: 1.1rem; line-height: 1.8; }

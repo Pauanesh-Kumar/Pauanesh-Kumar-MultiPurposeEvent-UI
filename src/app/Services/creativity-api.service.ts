@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { CreativityData } from '../Models/interfaces/creativity.data';
-import { ApiEnvelope, CreativityDto } from '../Models/interfaces/creativity-dto.model';
+import { ApiEnvelope, CreativityDto, CreativityFeedbackSummary } from '../Models/interfaces/creativity-dto.model';
 
 @Injectable({ providedIn: 'root' })
 export class CreativityService {
@@ -29,6 +29,20 @@ export class CreativityService {
 
   delete(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
+
+  uploadMedia(id: number, file: File): Observable<void> {
+    const data = new FormData();
+    data.append('file', file);
+    return this.http.put<void>(`${this.apiUrl}/${id}/media`, data);
+  }
+
+  deleteMedia(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}/media`);
+  }
+
+  getFeedbackSummary(id: number): Observable<CreativityFeedbackSummary> {
+    return this.unwrap(this.http.get<ApiEnvelope<CreativityFeedbackSummary>>(`${this.apiUrl}/${id}/feedback-summary`));
   }
 
   private toPayload(item: CreativityData): CreativityData {

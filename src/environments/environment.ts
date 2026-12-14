@@ -1,8 +1,8 @@
 export const environment = {
   production: false,
-  apiAddress: 'http://localhost:5000/api',
+  apiAddress: 'https://localhost:7074/api',
   encKey: 'SecretKey',
-  imageServer: 'http://localhost:5000',
-tokenExpiryInMinutes: 60,
+  imageServer: 'https://localhost:7074',
+  tokenExpiryInMinutes: 60,
 refreshTokenExpiryInDays: 30,
 };

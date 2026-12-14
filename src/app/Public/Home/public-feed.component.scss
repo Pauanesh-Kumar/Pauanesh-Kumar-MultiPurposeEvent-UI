@@ -1,0 +1,42 @@
+@use '../../Shared/creation-canvas';
+
+.feed-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 2rem; align-items: start; }
+.feed-layout.single { grid-template-columns: minmax(0, 820px); justify-content: center; }
+.feed-layout.single .creation-card { box-shadow: 0 14px 40px #182f4b30; border: 1px solid #ffffff80; }
+.feed-layout.single .creation-canvas { padding: clamp(1.5rem, 5vw, 3.5rem); }
+.feed-layout.single .creation-title { text-align: center; }
+.feed-layout.single .creation-type, .feed-layout.single .creation-author { text-align: center; }
+.feed-layout.single .creation-text { font-size: 1.25rem; line-height: 2; text-align: center; }
+.type-menu { position: sticky; top: 90px; padding: 1.2rem; border-radius: 1rem; background: #f3f5fc; }
+.type-menu h3 { font-size: 1.1rem; color: #23375c; margin-bottom: 1rem; }
+.type-menu button { display: block; width: 100%; text-align: left; background: transparent; border: 0; border-radius: .5rem; padding: .6rem .8rem; color: #23375c; }
+.type-menu button:hover, .type-menu button.active { background: #dce5f8; font-weight: 700; }
+.reaction-area { position: relative; display: flex; align-items: center; gap: .75rem; margin-top: 1.5rem; flex-wrap: wrap; }
+.like-button { display: inline-flex; align-items: center; gap: .4rem; padding: .45rem 1.1rem; border: 1px solid #c5bfc4; border-radius: 2rem; background: #fff; color: #444; font-weight: 600; user-select: none; touch-action: manipulation; -webkit-touch-callout: none; transition: background .15s, color .15s; }
+.like-button:hover { background: #f0f2f5; }
+.like-button.active { color: #1877f2; border-color: #1877f2; background: #e7f1ff; }
+.like-button .emoji { font-size: 1.25rem; }
+.reaction-summary { font-size: .9rem; color: #444; display: inline-flex; align-items: center; gap: .15rem; }
+.reaction-popup { position: absolute; bottom: calc(100% + .5rem); left: 0; display: flex; gap: .25rem; padding: .4rem .6rem; background: #fff; border-radius: 3rem; box-shadow: 0 6px 24px #0003; z-index: 10; animation: popup-in .15s ease-out; }
+.popup-reaction { display: flex; flex-direction: column; align-items: center; border: 0; background: transparent; padding: .15rem .3rem; border-radius: .75rem; transition: transform .12s; }
+.popup-reaction .emoji { font-size: 1.9rem; line-height: 1.2; }
+.popup-label { font-size: .65rem; color: #555; }
+.popup-reaction:hover, .popup-reaction:focus-visible { transform: translateY(-6px) scale(1.25); }
+.popup-reaction.selected { background: #e7f1ff; }
+@keyframes popup-in { from { opacity: 0; transform: translateY(8px) scale(.95); } to { opacity: 1; transform: none; } }
+@media (max-width: 480px) { .reaction-popup { left: 50%; transform: translateX(-50%); animation: none; } .popup-reaction .emoji { font-size: 1.6rem; } }
+.reaction-heading { margin: 1.5rem 0 .4rem; font-weight: 700; }
+.reaction-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.reaction { display: inline-flex; gap: .3rem; align-items: center; padding: .3rem .6rem; border: 1px solid #c5bfc4; border-radius: 2rem; background: #fff; color: #242424; font-size: 1.3rem; }
+.reaction-label, .reaction small { font-size: .8rem; }
+.reaction:hover, .reaction.selected { border-color: #3d5696; background: #fff; }
+.reaction-total { font-size: .85rem; margin-left: .4rem; }
+.social { display: inline-flex; width: 2.5rem; height: 2.5rem; align-items: center; justify-content: center; border-radius: 50%; text-decoration: none; color: #fff; font-size: 1.25rem; }
+.social:link, .social:visited, .social:hover, .social:focus { color: #fff; }
+.social:hover { filter: brightness(.9); }
+.whatsapp { background: #128c4e; }
+.facebook { background: #1877f2; }
+.social-x, .social-x:link, .social-x:visited { background: #000; color: #fff; }
+.replies { margin-left: 1.25rem; padding-left: 1rem; border-left: 2px solid #b5c3d7; }
+.reply { padding: .5rem 0; overflow-wrap: anywhere; }
+@media (max-width: 700px) { .feed-layout { grid-template-columns: 1fr; gap: 1rem; } .type-menu { position: static; } .type-menu button { display: inline-block; width: auto; } }

@@ -13,27 +13,28 @@
     <option value="Song">गीत</option><option value="VisualArt">दृश्य कला</option>
     <option value="Photography">फोटोग्राफी</option><option value="Other">अन्य</option>
   </select>
-  <div *ngIf="errorMessage" class="alert alert-danger" role="alert">{{ errorMessage }}</div>
-  <div *ngIf="isLoading" class="text-center py-5" role="status">रचनाएँ लोड हो रही हैं…</div>
-  <div *ngIf="!isLoading && !errorMessage && filteredCreativities.length === 0" class="alert alert-info">
+  <div *ngIf="errorMessage()" class="alert alert-danger" role="alert">{{ errorMessage() }}</div>
+  <div *ngIf="isLoading()" class="text-center py-5" role="status">रचनाएँ लोड हो रही हैं…</div>
+  <div *ngIf="!isLoading() && !errorMessage() && filteredCreativities.length === 0" class="alert alert-info">
     इस प्रकार की कोई रचना नहीं मिली।
   </div>
 
-  <div *ngIf="!isLoading && filteredCreativities.length" class="row g-4">
-    <article *ngFor="let poem of filteredCreativities" class="col-12 col-md-6 col-xl-4">
-      <div class="card h-100 shadow-sm">
-        <div class="card-body d-flex flex-column">
-          <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
-            <h2 class="h5 card-title mb-0">{{ poem.title }}</h2>
-            <span class="badge text-bg-secondary">{{ poem.status }}</span>
-          </div>
-          <p class="small text-muted">{{ poem.type }}<span *ngIf="poem.category"> · {{ poem.category }}</span></p>
-          <p class="poem-preview flex-grow-1">{{ poem.content }}</p>
-          <p class="small text-muted mb-3">{{ poem.createdAt | date:'mediumDate' }}</p>
-          <div class="d-flex gap-2">
-            <a class="btn btn-outline-primary btn-sm" [routerLink]="['/user/creativity/edit', poem.id]">संपादित करें</a>
-            <button type="button" class="btn btn-outline-danger btn-sm" (click)="deleteCreativity(poem)">हटाएँ</button>
-          </div>
+  <div *ngIf="!isLoading() && filteredCreativities.length" class="author-feed">
+    <article *ngFor="let poem of filteredCreativities" class="creation-card author-card" [attr.data-type]="poem.type">
+      <div class="creation-canvas">
+        <div class="author-card-header">
+          <p class="creation-type mb-0">{{ poem.type }}</p>
+          <span class="author-status">{{ poem.status }}</span>
+        </div>
+        <h2 class="creation-title">{{ poem.title }}</h2>
+        <p class="creation-author">{{ poem.createdAt | date:'mediumDate' }}<span *ngIf="poem.category"> · {{ poem.category }}</span></p>
+        <p class="creation-text">{{ poem.content }}</p>
+        <p *ngIf="poem.mediaUrl"><a [href]="poem.mediaUrl" target="_blank" rel="noopener noreferrer">मीडिया देखें</a></p>
+        <app-creation-media [id]="poem.id" [isPublic]="poem.status === 'Public'"></app-creation-media>
+        <div class="author-actions" aria-label="रचना प्रबंधन">
+          <a class="btn btn-outline-success btn-sm" [routerLink]="['/user/creativity/summary', poem.id]">दर्शक सारांश</a>
+          <a class="btn btn-outline-primary btn-sm" [routerLink]="['/user/creativity/edit', poem.id]">संपादित करें</a>
+          <button type="button" class="btn btn-outline-danger btn-sm" (click)="deleteCreativity(poem)">हटाएँ</button>
         </div>
       </div>
     </article>

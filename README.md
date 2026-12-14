@@ -13,8 +13,14 @@ An Angular 20 frontend for account access and a type-aware creative-work workspa
 - Provides public home, registration and sign-in screens, plus separate user and admin areas.
 - Provides create, list, edit and delete screens for creative work, with local filtering by type.
 - Supports Poetry, Story, Song, VisualArt, Photography and Other, independently of Public, Private or Draft status.
-- Sends optional metadata and a media URL to the API. A URL is a link, not a file upload.
+- Supports an optional external media URL and one uploaded JPG, PNG, WebP, MP4, WebM, PDF or DOCX file per creation (maximum 25 MiB). Files are stored by the backend in SQL Server and respect the creation's visibility. Public video supports streaming; private media is fetched as an authenticated blob before playback. PDF and DOCX download. The media SQL upgrade in the backend README is required.
+- Offers optional AI writing suggestions on create and edit. The button sends the current text, including a private draft, to the AI service; suggestions are shown separately and never applied automatically. The server-side AI integration must be configured; do not send sensitive content without permission.
+- Offers public `/questions` for AI answers with links to matching recent public creations. AI answers and citations may be inaccurate.
+- Offers `/messages` to signed-in users for name search and two-person messaging. Deleting a conversation deletes the caller's copy, not the other participant's; messages are not end-to-end encrypted. The main API's direct-messages database upgrade must be applied.
 - Preserves old `/user/poetries/...` URLs as redirects to `/user/creativity/...`.
+- Shows public creations filtered by type, with browser-based reactions, public comment threads (one level of replies), and share links. Reactions are per browser, not per person; clearing site storage resets the browser identifier. Comments and replies are public and unmoderated.
+- Shows poetry recommendations on the public feed. Positive reactions in the current browser seed similarity suggestions; otherwise recent public poetry is shown. Refresh the suggestions after reacting. The backend checks for updated poetry once a minute and keeps its ML.NET model in memory.
+- Share URLs use the current app origin and base path. To share with other people or Facebook, deploy on a publicly reachable HTTPS domain and configure the web server to serve the Angular app on `/creativity/<id>` routes. Localhost links only work on the same machine. Facebook controls the shared post and preview; the current Angular app does not generate per-creation Open Graph previews for crawlers.
 
 **Integration status:** The registered HTTP interceptor sends the access token only to the configured API, excluding sign-in, registration and refresh requests. Backend authorization remains the authoritative boundary. Full end-to-end operation requires a configured backend and database; some dashboard reports and cover-design content are illustrative, not completed features.
 

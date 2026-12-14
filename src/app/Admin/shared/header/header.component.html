@@ -5,6 +5,7 @@
     <a class="navbar-brand" [routerLink]="['/']">
       <img
         src="assets/images/logo.png"
+        alt="Logo"
         style="height: 40px"
         class="d-inline-block mb-1"
       />&nbsp;&nbsp; <span class="d-inline-block">edTech</span>
@@ -12,38 +13,26 @@
     <button
       class="navbar-toggler"
       type="button"
-      data-toggle="collapse"
-      data-target=".navbar-collapse"
-      aria-controls="navbarNav"
+      data-bs-toggle="collapse"
+      data-bs-target="#adminNavbar"
+      aria-controls="adminNavbar"
       aria-expanded="false"
       aria-label="Toggle navigation"
     >
       <span class="navbar-toggler-icon"></span>
     </button>
-    <div class="navbar-collapse collapse d-sm-inline-flex justify-content-end">
+    <div id="adminNavbar" class="navbar-collapse collapse d-sm-inline-flex justify-content-end">
       <ul class="navbar-nav flex-grow-1">
         <li class="nav-item active">
           <a class="nav-link text-dark" [routerLink]="['/admin']">Dashboard</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link text-dark" [routerLink]="['/admin/courses']"
-            >Courses</a
-          >
+          <a class="nav-link text-dark" [routerLink]="['/']">Public creations</a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link text-dark" [routerLink]="['/admin/topics']"
-            >Topics</a
-          >
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-dark" [routerLink]="['/admin/mentors']"
-            >Dashboard</a
-          >
-        </li>
+        <li class="nav-item"><a class="nav-link text-dark" [routerLink]="['/questions']">AI प्रश्नोत्तर</a></li>
+        <li class="nav-item"><a class="nav-link text-dark" [routerLink]="['/messages']">संदेश</a></li>
       </ul>
-    </div>
-    <div class="navbar-collapse collapse d-sm-inline-flex justify-content-end">
-      <ul class="navbar-nav" *ngIf="user != null">
+      <ul class="navbar-nav" *ngIf="user">
         <li class="nav-item">
           <span class="nav-link text-dark">Welcome : {{ user.name }}</span>
         </li>

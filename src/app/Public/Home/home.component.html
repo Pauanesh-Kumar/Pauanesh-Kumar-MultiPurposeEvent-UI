@@ -1,6 +1,7 @@
 <app-header></app-header>
 
 <!-- FULL HEIGHT HERO SECTION -->
+@if (!isSingle()) {
 <section class="hero min-vh-100 d-flex align-items-center"
          style="background: linear-gradient(135deg, #1e6d83 0%, #0d495c 100%);">
   
@@ -38,10 +39,10 @@
     </div>
   </div>
 </section>
+}
 <!-- MAIN CONTENT -->
-<div class="container my-5">
-  <h2 class="text-center mb-5">नवीनतम रचनाएँ</h2>
-  <!-- यहाँ poems list -->
+<div class="container my-5" [class.single-page]="isSingle()">
+  <app-public-feed></app-public-feed>
 </div>
 <!-- FOOTER (अब दिखेगा!) -->
 <app-footer></app-footer>

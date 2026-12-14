@@ -6,6 +6,10 @@ import { RegisterUserComponent } from './RegisterUser/registeruser.component';
 import { UnauthorizeComponent } from './unauthorize/unauthorize.component';
 import { LoginComponent } from './login/login.component';
 import { NotfoundComponent } from './notfound/notfound.component';
+import { LoggedInRedirectGuard } from '../Guards/loggedin-redirect.guard';
+import { authenticatedGuard } from '../Guards/authenticated.guard';
+import { QuestionsComponent } from './Questions/questions.component';
+import { MessagesComponent } from './Messages/messages.component';
 
 export const PUBLIC_ROUTES: Routes = [
   // ←←← EXACT ROOT → Fullsize layout + Home (this wins because it is first + pathMatch: 'full')
@@ -18,13 +22,21 @@ export const PUBLIC_ROUTES: Routes = [
     ]
   },
 
+  {
+    path: '',
+    component: FullsizeLayoutComponent,
+    children: [{ path: 'creativity/:id', component: HomeComponent }]
+  },
+
   // All other public pages → normal layout with header/footer
   {
     path: '',
     component: LayoutComponent,
     children: [
-      { path: 'login',       component: LoginComponent },
-      { path: 'register',    component: RegisterUserComponent },
+      { path: 'questions', component: QuestionsComponent },
+      { path: 'messages', component: MessagesComponent, canActivate: [authenticatedGuard] },
+      { path: 'login',       component: LoginComponent, canActivate: [LoggedInRedirectGuard] },
+      { path: 'register',    component: RegisterUserComponent, canActivate: [LoggedInRedirectGuard] },
       { path: 'unauthorize', component: UnauthorizeComponent },
       { path: 'notfound',    component: NotfoundComponent },
 
