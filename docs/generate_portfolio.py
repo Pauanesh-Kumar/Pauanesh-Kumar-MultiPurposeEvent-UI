@@ -25,21 +25,21 @@ def slide(title, subtitle, cards, footer):
     return image
 
 frames = [
-    slide("Creative work, one workspace", "An Angular client for an independent .NET API", [
-        ("CREATE", ["Poetry, stories, songs", "Visual art and photos", "Public, private or draft"]),
-        ("ORGANIZE", ["Author's work list", "Filter by creativity type", "Edit and delete"]),
-        ("CONNECT", ["Angular 20 + TypeScript", "ASP.NET Core API", "SQL Server persistence"]),
-    ], "Portfolio overview  |  Backend authorization and integration are separate"),
-    slide("A layered UI architecture", "Standalone components and lazy-loaded route groups", [
-        ("EXPERIENCE", ["Public pages", "User workspace", "Admin dashboard"]),
-        ("CLIENT", ["Reactive forms", "Route guards", "HTTP services"]),
-        ("BACKEND", ["REST API and JWT", "Domain ownership rules", "SQL data storage"]),
-    ], "UI route guards do not replace backend authorization"),
-    slide("Honest project status", "Implemented screens with clearly identified next steps", [
-        ("IMPLEMENTED", ["Creativity forms and list", "Type-aware API service", "Login and registration UI"]),
-        ("TO COMPLETE", ["End-to-end testing", "Production deployment", "Upload integration"]),
-        ("MEDIA", ["Optional media URL", "No file uploads yet", "Reports are illustrative"]),
-    ], "Repositories and setup instructions are available in the README"),
+    slide("Creative work, with AI assistance", "Angular 20 UI · ASP.NET Core API · separate AI service", [
+        ("CREATE", ["Poetry, stories, songs", "Visual art and photography", "Public, private or draft"]),
+        ("ENGAGE", ["Media uploads and reactions", "Public questions with sources", "Private user-to-user messages"]),
+        ("ASSIST", ["Optional writing review", "Author comment sentiment", "Local ML.NET poetry matches"]),
+    ], "The browser calls the main API; AI service keys stay server-side"),
+    slide("Three services, clear boundaries", "The UI, main API and AI application deploy independently", [
+        ("ANGULAR UI", ["Public and signed-in routes", "Reactive forms and services", "No AI credentials in browser"]),
+        ("MAIN API", ["JWT and ownership checks", "SQL Server persistence", "AI proxy and local ML.NET"]),
+        ("AI SERVICE", ["Q&A and writing review", "Optional comment sentiment", "Provider behavior is configurable"]),
+    ], "AI answers and sentiment labels are estimates, not verified facts"),
+    slide("Implemented features, honest limits", "Current application behavior and integration boundaries", [
+        ("AVAILABLE", ["Creativity media and feedback", "AI questions and suggestions", "Author sentiment dashboard"]),
+        ("RECOMMENDATIONS", ["Public poems only", "Browser reactions seed matches", "Recent items for cold starts"]),
+        ("FOLLOW-UP", ["No live provider E2E suite", "Commerce API is not implemented", "Production deployment needs setup"]),
+    ], "See the README and architecture guide for setup, privacy and limitations"),
 ]
 frames[0].save(HERE / "angular-portfolio.png", optimize=True)
 frames[0].save(HERE / "angular-portfolio.gif", save_all=True, append_images=frames[1:], duration=3500, loop=0, optimize=True)

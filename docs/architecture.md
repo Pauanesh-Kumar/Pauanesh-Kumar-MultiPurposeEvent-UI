@@ -1,17 +1,21 @@
 # Angular UI architecture and workflows
 
-This document describes the Angular application in this repository. The API and database are developed and deployed separately in the [backend repository](https://github.com/Pauanesh-Kumar/MultiPurposeEventSolution).
+This document describes the Angular application in this repository. The [main API](https://github.com/Pauanesh-Kumar/MultiPurposeEventSolution) and [AI service](https://github.com/Pauanesh-Kumar/MultiPurposeEvent.Ai/tree/CoreMvcRepository) are developed and deployed separately.
 
 ## System context
 
 ```mermaid
 flowchart LR
-    Browser[Browser] --> UI[Angular UI]
-    UI -->|HTTP and JSON| API[ASP.NET Core API]
-    API --> DB[(SQL Server)]
+    Browser[Browser] --> UI[Angular 20 UI]
+    UI -->|HTTP / JSON / JWT| API[ASP.NET Core main API]
+    API --> SQL[(Main SQL Server)]
+    API -->|Server-to-server Q&A, writing review, optional sentiment| AI[Separate AI service]
+    AI --> AIPG[(AI service PostgreSQL / pgvector)]
+    API --> ML[In-process ML.NET recommendations]
+    ML --> SQL
 ```
 
-The UI is an Angular 20 standalone application. It contains public, user, and admin areas with lazy-loaded route groups. Angular services exchange JSON with the API; the backend owns authorization and persistence.
+The UI is an Angular 20 standalone application with public, user, and admin route groups. It communicates only with the main API. The API owns authorization, data persistence and AI service credentials; the browser never receives an AI key. Poetry recommendations use a separate model hosted in the main API, not the AI service.
 
 ## Application structure
 
@@ -19,24 +23,28 @@ The UI is an Angular 20 standalone application. It contains public, user, and ad
 flowchart TD
     Main[main.ts] --> Config[app.config.ts]
     Config --> Router[Angular router]
-    Router --> Public[Public routes: home, login, registration]
-    Router --> User[User routes: dashboard and Creativity]
+    Router --> Public[Public routes: home, login, registration, questions, feed, messages]
+    Router --> User[User routes: dashboard, Creativity and summary]
     Router --> Admin[Admin routes and dashboard]
-    User --> Forms[Create and edit reactive forms]
-    User --> List[Author list and local type filter]
-    Forms --> Client[Creativity API service]
-    List --> Client
-    Client --> API[Backend Creativity API]
-    Public --> Auth[Authentication service]
-    Auth --> API
+    User --> Forms[Create/edit forms and optional writing review]
+    User --> Summary[Owner feedback summary and AI sentiment]
+    Public --> QnA[Public AI questions]
+    Public --> Rec[Poetry recommendations]
+    Forms --> Client[Angular API services]
+    Summary --> Client
+    QnA --> Client
+    Rec --> Client
+    Client --> API[Main ASP.NET Core API]
+    API --> SQL[(SQL Server)]
+    API --> AI[AI service server-to-server]
 ```
 
 | Part | Responsibility |
 | --- | --- |
-| `src/app/Public` | Public layout, home, registration and sign-in pages. |
-| `src/app/User/Creativity` | Create, edit and list the signed-in author's creative work. |
+| `src/app/Public` | Public layout, home, registration, sign-in, questions, messages and creativity feed. |
+| `src/app/User/Creativity` | Create, edit and list the signed-in author's work; writing-review control and feedback-summary dashboard. |
 | `src/app/Admin` | Admin layout and dashboard. |
-| `src/app/Services` | Authentication, Creativity HTTP requests and utilities. |
+| `src/app/Services` | Authentication, Creativity, question-answering, messaging HTTP requests and utilities. |
 | `src/app/Models` | Client request and response types. |
 | `src/app/Guards` | Client-side route checks; they do not replace backend authorization. |
 | `src/environments` | Build-time browser configuration and API base URL. |
@@ -47,15 +55,24 @@ flowchart TD
 2. The form collects a type, title, content, status and optional metadata or media link. The service posts to `/api/Creativity`.
 3. The listing loads work from `/api/Creativity/author/{authorId}` and applies the selected type filter locally.
 4. An author may open an item for editing or delete it. Update sends the required type and explicit visibility status.
-5. The backend checks the authenticated author and determines which items are visible. A media URL is only a link; uploads are not implemented.
+5. The backend checks the authenticated author and determines which items are visible. A media URL is an external link; a separate upload flow supports one validated image, video or document per creation (up to 25 MiB), with visibility enforced by the API.
 
 Old `/user/poetries/new`, `/view` and `/edit/:id` URLs redirect to their Creativity equivalents. Poetry remains one supported content type, not a separate feature.
 
+## AI and recommendation workflows
+
+- **Public Q&A:** `/questions` calls `POST /api/public-questions`. The main API sends excerpts from up to 50 recent public creations to the AI service, which searches those candidates per request and returns an answer plus source IDs. The UI displays links and warns that answers/citations may be inaccurate. If the source set changes while the request runs, the API returns 409 and the UI asks the user to retry.
+- **Writing review:** Create/edit forms optionally call authenticated `POST /api/writing-assistant/review`. The current draft, including private text, is sent only after the user asks for suggestions. Suggestions are separate from the form and are never applied automatically. Do not send sensitive text without permission.
+- **Author feedback:** `/user/creativity/summary/:id` calls the owner-authorized feedback-summary endpoint. The API returns reaction counts and comment sentiment status; Angular displays estimated positive/neutral/negative labels and an overall distribution, and polls while comments remain pending. An unavailable model/service is shown with a status message; classifications are estimates, not facts.
+- **Poetry suggestions:** The public home/feed requests recommendations from the main API. Positive reactions in the current browser seed similarity suggestions; otherwise recent public poetry is shown. The API trains an in-memory ML.NET model on up to 1,000 public poems and refreshes it once per minute. Private and draft items are excluded.
+- **Credentials and data:** The Angular app never calls the AI service directly and contains no AI key. The main API holds the service credentials and forwards only the content required by each requested feature. Provider retention and handling are deployment-specific; consult the integration guide and obtain consent as required.
+
 ## Integration and limitations
 
-- The API base URL defaults to `http://localhost:5000/api`; set it to the running backend's address. The current build configuration does not automatically replace `environment.ts` with `environment.prod.ts`.
-- The backend wraps JSON in `Success`, `Data`, and `Message`; successful delete returns HTTP 204.
+- The API base URL defaults to `https://localhost:7074/api`; set it to the running backend's address. The current build configuration does not automatically replace `environment.ts` with `environment.prod.ts`.
+- The backend wraps JSON in `Success`, `Data`, and `Message`; successful delete returns HTTP 204. Binary media responses bypass the JSON envelope.
 - `app.config.ts` registers `apiAuthInterceptor`. It attaches a signed-in user's token only to the configured API path, excluding login, registration and refresh requests. A 401 on a token-bearing API request logs the user out. Client-side guards are not a security boundary.
-- Some dashboard reports and cover-design content are illustrative. No upload, end-to-end test suite, or production deployment setup is provided.
+- AI service base URLs and keys are configured only on the backend. The AI service and its model provider may receive the user's submitted question, requested writing draft, or public comment text; public answers and sentiment labels are not guaranteed correct.
+- Some dashboard reports and cover-design content are illustrative. End-to-end tests against a live backend/provider and production deployment setup are not provided.
 - The Angular test suite covers Creativity service and interceptor behavior using mock HTTP; it does not exercise a live backend. The Angular build currently emits a bundle-size warning.
 - Frontend environment values and client-side keys are publicly visible. Never store secrets in browser code.
