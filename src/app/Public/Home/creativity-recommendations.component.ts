@@ -5,11 +5,11 @@ import { RouterLink } from '@angular/router';
 import { environment } from '../../../environments/environment';
 import { ApiEnvelope } from '../../Models/interfaces/creativity-dto.model';
 
-interface PoetryRecommendation { id: number; title: string; authorName: string; category: string | null; }
-interface RecommendationResponse { mode: 'recent' | 'similar'; modelStatus: 'initializing' | 'ready' | 'unavailable'; items: PoetryRecommendation[]; }
+interface CreativityRecommendation { id: number; title: string; authorName: string; category: string | null; }
+interface RecommendationResponse { mode: 'recent' | 'similar'; modelStatus: 'initializing' | 'ready' | 'unavailable'; items: CreativityRecommendation[]; }
 
 @Component({
-  selector: 'app-poetry-recommendations',
+  selector: 'app-creativity-recommendations',
   standalone: true,
   imports: [RouterLink],
   template: `
@@ -34,7 +34,7 @@ interface RecommendationResponse { mode: 'recent' | 'similar'; modelStatus: 'ini
     </section>
   `
 })
-export class PoetryRecommendationsComponent implements OnInit {
+export class CreativityRecommendationsComponent implements OnInit {
   @Input({ required: true }) visitorId = '';
   readonly result = signal<RecommendationResponse | null>(null);
   readonly loading = signal(false);
@@ -49,7 +49,7 @@ export class PoetryRecommendationsComponent implements OnInit {
     this.loading.set(true);
     this.error.set('');
     const params = new HttpParams().set('visitorId', this.visitorId);
-    this.http.get<ApiEnvelope<RecommendationResponse>>(`${environment.apiAddress}/poetry-recommendations`, { params })
+    this.http.get<ApiEnvelope<RecommendationResponse>>(`${environment.apiAddress}/creativity-recommendations`, { params })
       .pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
         next: response => {
           this.loading.set(false);

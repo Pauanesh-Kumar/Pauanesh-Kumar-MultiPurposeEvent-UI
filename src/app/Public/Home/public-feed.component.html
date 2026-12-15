@@ -10,7 +10,7 @@
       </nav>
     }
     <div class="feed-content">
-  @if (itemId === undefined && visitorId) { <app-poetry-recommendations [visitorId]="visitorId"></app-poetry-recommendations> }
+  @if (itemId === undefined && visitorId) { <app-creativity-recommendations [visitorId]="visitorId"></app-creativity-recommendations> }
   @if (storageUnavailable) { <p class="alert alert-warning">ब्राउज़र स्टोरेज उपलब्ध नहीं है; पसंद इस सत्र के बाद याद नहीं रहेगी।</p> }
   @if (error) { <div class="alert alert-danger" role="alert">{{ error }} <button type="button" class="btn btn-sm btn-outline-danger" (click)="load()">पुनः प्रयास करें</button></div> }
   @if (loading && !items.length) { <p role="status">रचनाएँ लोड हो रही हैं...</p> }

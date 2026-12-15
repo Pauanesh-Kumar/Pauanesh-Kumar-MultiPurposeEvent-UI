@@ -34,7 +34,7 @@ For local chat sentiment, Hindi comments reach the model as readable Unicode. If
 - **Questions:** the browser submits a question to the main API. The API supplies excerpts from recent public creations to the AI service and returns the answer with validated source links. Stale source snapshots produce a retry response.
 - **Writing suggestions:** after the author explicitly clicks the review action, the Angular form sends its current text to the authenticated API endpoint. That text can be private or unpublished; suggestions are displayed separately and are never saved automatically.
 - **Comment sentiment:** the author's summary page requests reaction/comment aggregates from the API. The API owns the authorization and delegates comment labels to the configured sentiment mode; the UI presents the labels as uncertain estimates and surfaces unavailable/model-not-trained statuses.
-- **Poetry recommendations:** the public feed calls the main API's local ML.NET recommendation endpoint. Browser reactions can seed content-similarity ranking; otherwise the API returns recent public poems. This feature does not use the AI service.
+- **Creativity recommendations:** the public feed calls the main API's local ML.NET recommendation endpoint, currently limited to public poetry. Browser reactions can seed content-similarity ranking; otherwise the API returns recent public poems. This feature does not use the AI service.
 
 Only the main API stores AI-service credentials. The requested question, explicitly submitted draft, or public comment text may be forwarded to the AI service/model provider. Provider retention and handling are deployment-specific; never put secrets in frontend configuration and do not send sensitive text without permission.
 
@@ -42,16 +42,22 @@ Only the main API stores AI-service credentials. The requested question, explici
 
 ```mermaid
 flowchart LR
-    Browser[Browser] --> UI[Angular 20 UI]
-    UI -->|HTTP / JSON / JWT| API[ASP.NET Core main API]
-    API --> SQL[(Main SQL Server)]
-    API -->|Server-side key: Q&A, writing review, optional sentiment| AI[Separate AI service]
-    AI --> AIPG[(AI service PostgreSQL / pgvector)]
-    API --> ML[In-process ML.NET poetry recommendations]
-    ML --> SQL
+    UI["Angular 20<br/>feed, questions, editor, messages"] -->|"HTTP / JSON / JWT"| API
+    subgraph Main["Main API - .NET 10"]
+        API["Controllers and composition"] --> APP["Application orchestration"]
+        APP --> DOMAIN["Domain use cases and ports"]
+        API --> INFRA["Infrastructure adapters"]
+        INFRA -. "implements" .-> DOMAIN
+        INFRA --> ML["ML.NET poetry model and trainer"]
+    end
+    INFRA --> SQL[("SQL Server")]
+    ML -->|"public poetry and reactions"| SQL
+    INFRA -->|"server-side service key"| AI["Separate AI API - .NET 11"]
+    AI --> PG[("PostgreSQL / pgvector")]
+    AI --> Provider["Local Ollama or configured provider"]
 ```
 
-The AI service is never called directly by the browser. Poetry recommendations are computed locally by the main API; they do not depend on the AI service.
+The AI service is never called directly by the browser. The API composition root wires Domain interfaces to Infrastructure adapters; local Creativity recommendations currently cover public poetry only and do not depend on the AI service.
 
 See [architecture and workflows](docs/architecture.md) for route groups, components, business flow, and integration limitations.
 
@@ -103,6 +109,6 @@ Karma requires Chrome. The suite includes Creativity service and authentication-
 
 ## API contract
 
-The UI uses `POST /api/Token/generate-token` and `/api/Creativity` endpoints, plus `/api/public-questions`, authenticated `/api/writing-assistant/review`, author-only `/api/Creativity/{id}/feedback-summary`, and `/api/poetry-recommendations`. Create and update send `type`; updates also send `status`. JSON responses use `Success`, `Data`, and `Message`. The backend owns authorization and persistence. Consult its README and architecture guide for the API, AI modes, data-handling boundaries, database setup and migration limitations.
+The UI uses `POST /api/Token/generate-token` and `/api/Creativity` endpoints, plus `/api/public-questions`, authenticated `/api/writing-assistant/review`, author-only `/api/Creativity/{id}/feedback-summary`, and `/api/creativity-recommendations` (the backend retains `/api/poetry-recommendations` as a compatibility alias). Create and update send `type`; updates also send `status`. JSON responses use `Success`, `Data`, and `Message`. The backend owns authorization and persistence. Consult its README and architecture guide for the API, AI modes, data-handling boundaries, database setup and migration limitations.
 
 The portfolio PNG and GIF are illustrative graphics, not screenshots. They can be regenerated with `python docs\generate_portfolio.py` on Windows with Pillow installed.

@@ -8,7 +8,7 @@ import { PublicComment, PublicCreativity, Reaction } from '../../Models/interfac
 import { CreativityType } from '../../Models/interfaces/creativity.data';
 import { PublicCreativityService } from '../../Services/public-creativity.service';
 import { CreationMediaComponent } from '../../Shared/creation-media.component';
-import { PoetryRecommendationsComponent } from './poetry-recommendations.component';
+import { CreativityRecommendationsComponent } from './creativity-recommendations.component';
 
 interface ReplyState {
   comments: PublicComment[];
@@ -33,7 +33,7 @@ interface InteractionState {
 
 @Component({
   selector: 'app-public-feed',
-  imports: [CommonModule, FormsModule, RouterLink, CreationMediaComponent, PoetryRecommendationsComponent],
+  imports: [CommonModule, FormsModule, RouterLink, CreationMediaComponent, CreativityRecommendationsComponent],
   templateUrl: './public-feed.component.html',
   styleUrl: './public-feed.component.scss'
 })

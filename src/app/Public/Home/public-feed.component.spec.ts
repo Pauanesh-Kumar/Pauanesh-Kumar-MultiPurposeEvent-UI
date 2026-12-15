@@ -31,7 +31,7 @@ describe('PublicFeedComponent', () => {
     for (const request of http.match(r => /\/Creativity\/\d+\/media$/.test(r.url))) {
       request.flush({ Success: true, Data: { media: null }, Message: '' });
     }
-    for (const request of http.match(r => r.url.endsWith('/poetry-recommendations'))) {
+    for (const request of http.match(r => r.url.endsWith('/creativity-recommendations'))) {
       request.flush({ Success: true, Data: { mode: 'recent', items: [] }, Message: '' });
     }
     http.verify();

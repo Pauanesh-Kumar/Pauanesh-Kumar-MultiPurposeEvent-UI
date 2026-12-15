@@ -28,12 +28,12 @@ frames = [
     slide("Creative work, with AI assistance", "Angular 20 UI · ASP.NET Core API · separate AI service", [
         ("CREATE", ["Poetry, stories, songs", "Visual art and photography", "Public, private or draft"]),
         ("ENGAGE", ["Media uploads and reactions", "Public questions with sources", "Private user-to-user messages"]),
-        ("ASSIST", ["Optional writing review", "Author comment sentiment", "Local ML.NET poetry matches"]),
+        ("ASSIST", ["Optional writing review", "Hindi sentiment estimates", "Local ML.NET poetry matches"]),
     ], "The browser calls the main API; AI service keys stay server-side"),
     slide("Three services, clear boundaries", "The UI, main API and AI application deploy independently", [
         ("ANGULAR UI", ["Public and signed-in routes", "Reactive forms and services", "No AI credentials in browser"]),
-        ("MAIN API", ["JWT and ownership checks", "SQL Server persistence", "AI proxy and local ML.NET"]),
-        ("AI SERVICE", ["Q&A and writing review", "Optional comment sentiment", "Provider behavior is configurable"]),
+        ("MAIN API", ["Application + Domain ports", "Infrastructure AI + EF", "Infrastructure ML.NET"]),
+        ("AI SERVICE", ["Q&A and writing review", "Optional comment sentiment", "Ollama or configured provider"]),
     ], "AI answers and sentiment labels are estimates, not verified facts"),
     slide("Implemented features, honest limits", "Current application behavior and integration boundaries", [
         ("AVAILABLE", ["Creativity media and feedback", "AI questions and suggestions", "Author sentiment dashboard"]),
