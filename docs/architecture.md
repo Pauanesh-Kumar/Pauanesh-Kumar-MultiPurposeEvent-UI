@@ -74,5 +74,6 @@ Old `/user/poetries/new`, `/view` and `/edit/:id` URLs redirect to their Creativ
 - `app.config.ts` registers `apiAuthInterceptor`. It attaches a signed-in user's token only to the configured API path, excluding login, registration and refresh requests. A 401 on a token-bearing API request logs the user out. Client-side guards are not a security boundary.
 - AI service base URLs and keys are configured only on the backend. The AI service and its model provider may receive the user's submitted question, requested writing draft, or public comment text; public answers and sentiment labels are not guaranteed correct.
 - Some dashboard reports and cover-design content are illustrative. End-to-end tests against a live backend/provider and production deployment setup are not provided.
+- Chat sentiment preserves readable Unicode when passing comments to the model. The main API caches results in memory for 24 hours; restart it after fixing the AI provider to clear earlier labels, then refresh the author summary. Model predictions can still be wrong.
 - The Angular test suite covers Creativity service and interceptor behavior using mock HTTP; it does not exercise a live backend. The Angular build currently emits a bundle-size warning.
 - Frontend environment values and client-side keys are publicly visible. Never store secrets in browser code.

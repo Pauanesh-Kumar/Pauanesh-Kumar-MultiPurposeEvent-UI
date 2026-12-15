@@ -29,6 +29,8 @@ For the complete integrated system, see [architecture](https://github.com/Pauane
 
 ### AI request and data flows
 
+For local chat sentiment, Hindi comments reach the model as readable Unicode. If the summary reports that AI is unavailable, check the AI API and local model first; after a provider fix, restart the main API to clear its process-local sentiment cache, then refresh the summary. Labels are estimates, not guaranteed classifications.
+
 - **Questions:** the browser submits a question to the main API. The API supplies excerpts from recent public creations to the AI service and returns the answer with validated source links. Stale source snapshots produce a retry response.
 - **Writing suggestions:** after the author explicitly clicks the review action, the Angular form sends its current text to the authenticated API endpoint. That text can be private or unpublished; suggestions are displayed separately and are never saved automatically.
 - **Comment sentiment:** the author's summary page requests reaction/comment aggregates from the API. The API owns the authorization and delegates comment labels to the configured sentiment mode; the UI presents the labels as uncertain estimates and surfaces unavailable/model-not-trained statuses.
